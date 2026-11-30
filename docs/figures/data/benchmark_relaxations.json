@@ -1,0 +1,113 @@
+[
+ {
+  "scenario": 6,
+  "constraints": {
+   "weekly_budget_krw": 55000,
+   "diet": "none",
+   "allergies": [
+    "soy",
+    "pork"
+   ],
+   "equipment": [],
+   "stores": [
+    "GS25"
+   ],
+   "meals_per_day": 2
+  },
+  "message": "No product matches your allergies, diet, equipment and stores.",
+  "relaxations": [
+   {
+    "change": "get access to a microwave",
+    "days_below_target": 7
+   }
+  ]
+ },
+ {
+  "scenario": 14,
+  "constraints": {
+   "weekly_budget_krw": 45000,
+   "diet": "vegetarian",
+   "allergies": [],
+   "equipment": [
+    "kettle"
+   ],
+   "stores": [
+    "CU",
+    "Emart24"
+   ],
+   "meals_per_day": 3
+  },
+  "message": "No plan was found within the time limit; try again or relax a constraint.",
+  "relaxations": [
+   {
+    "change": "+14,000 KRW (59,000 KRW per week, smallest budget for any plan)",
+    "days_below_target": 7
+   },
+   {
+    "change": "+72,000 KRW (117,000 KRW per week, budget for the plan closest to every target)",
+    "days_below_target": 1
+   },
+   {
+    "change": "get access to a microwave",
+    "days_below_target": 7
+   }
+  ]
+ },
+ {
+  "scenario": 19,
+  "constraints": {
+   "weekly_budget_krw": 90000,
+   "diet": "none",
+   "allergies": [
+    "soy"
+   ],
+   "equipment": [
+    "kettle"
+   ],
+   "stores": [
+    "CU",
+    "Emart24"
+   ],
+   "meals_per_day": 3
+  },
+  "message": "Only 5 main dishes match your allergies, diet, equipment and stores; with at most 3 meals per product they cover 15 of your 21 meals. Allow more repeats, fewer meals per day, or more equipment/stores.",
+  "relaxations": [
+   {
+    "change": "allow the same product in up to 5 meals a week",
+    "days_below_target": 5
+   },
+   {
+    "change": "get access to a microwave",
+    "days_below_target": 7
+   },
+   {
+    "change": "get access to a fridge",
+    "days_below_target": 7
+   }
+  ]
+ },
+ {
+  "scenario": 24,
+  "constraints": {
+   "weekly_budget_krw": 75000,
+   "diet": "none",
+   "allergies": [
+    "soy",
+    "wheat"
+   ],
+   "equipment": [],
+   "stores": [
+    "CU",
+    "Emart24"
+   ],
+   "meals_per_day": 2
+  },
+  "message": "No product matches your allergies, diet, equipment and stores.",
+  "relaxations": [
+   {
+    "change": "get access to a microwave",
+    "days_below_target": 1
+   }
+  ]
+ }
+]

@@ -1,0 +1,13 @@
+planner,metric,value
+1 LLM-only,Plan returned (%),100.0
+1 LLM-only,Hard constraints OK (%),0.0
+1 LLM-only,Fully valid (%),0.0
+2 LLM + retrieval,Plan returned (%),100.0
+2 LLM + retrieval,Hard constraints OK (%),0.0
+2 LLM + retrieval,Fully valid (%),0.0
+3 LLM + retrieval + Verifier loop,Plan returned (%),100.0
+3 LLM + retrieval + Verifier loop,Hard constraints OK (%),3.3
+3 LLM + retrieval + Verifier loop,Fully valid (%),0.0
+4 DormMeal,Plan returned (%),86.7
+4 DormMeal,Hard constraints OK (%),86.7
+4 DormMeal,Fully valid (%),33.3

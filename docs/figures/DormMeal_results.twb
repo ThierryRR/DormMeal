@@ -1,0 +1,971 @@
+<?xml version='1.0' encoding='utf-8' ?>
+
+<!-- build 20263.26.1022.1645                               -->
+<workbook _.fcp.WorkbookFingerprinting.true...author-id='0a42bae3236788482f784d86ae62d07c0a6bef1a70878af9c429cbcd1001ce6f' _.fcp.WorkbookFingerprinting.true...creator-author-id='0a42bae3236788482f784d86ae62d07c0a6bef1a70878af9c429cbcd1001ce6f' _.fcp.WorkbookFingerprinting.true...creator-license-type='public' _.fcp.WorkbookFingerprinting.true...creator-machine-id='0a42bae3236788482f784d86ae62d07c0a6bef1a70878af9c429cbcd1001ce6f' _.fcp.WorkbookFingerprinting.true...license-type='public' _.fcp.WorkbookFingerprinting.true...machine-id='0a42bae3236788482f784d86ae62d07c0a6bef1a70878af9c429cbcd1001ce6f' original-version='18.1' source-build='2026.3.0 (20263.26.1022.1645)' source-platform='win' version='18.1' xmlns:user='http://www.tableausoftware.com/xml/user'>
+  <document-format-change-manifest>
+    <AnimationOnByDefault />
+    <MarkAnimation />
+    <ObjectModelEncapsulateLegacy />
+    <ObjectModelExtractV2 />
+    <ObjectModelTableType />
+    <SchemaViewerObjectModel />
+    <SheetIdentifierTracking />
+    <VConnDownstreamExtractsWithWarnings />
+    <WindowsPersistSimpleIdentifiers />
+    <_.fcp.WorkbookFingerprinting.true...WorkbookFingerprinting />
+  </document-format-change-manifest>
+  <preferences>
+    <preference name='ui.encoding.shelf.height' value='24' />
+    <preference name='ui.shelf.height' value='26' />
+  </preferences>
+  <datasources>
+    <datasource caption='benchmark_scenarios' inline='true' name='federated.1dkzdlv1pwv0bg12y01d913t3mb4' version='18.1'>
+      <connection class='federated'>
+        <named-connections>
+          <named-connection caption='benchmark_scenarios' name='textscan.1cr1a4z1jsg2zd1b1e2lk1nehi2a'>
+            <connection class='textscan' directory='C:/Users/thier/Downloads/DormMeal_v1.3.0/DormMeal/docs/figures/data' filename='benchmark_scenarios.csv' password='' server='' />
+          </named-connection>
+        </named-connections>
+        <relation connection='textscan.1cr1a4z1jsg2zd1b1e2lk1nehi2a' name='benchmark_scenarios.csv' table='[benchmark_scenarios#csv]' type='table'>
+          <columns character-set='UTF-8' header='yes' locale='fr_FR'>
+            <column datatype='integer' name='scenario' ordinal='0' />
+            <column datatype='integer' name='budget_krw' ordinal='1' />
+            <column datatype='string' name='planner' ordinal='2' />
+            <column datatype='integer' name='plan_cost_krw' ordinal='3' />
+            <column datatype='real' name='cost_over_budget_pct' ordinal='4' />
+            <column datatype='integer' name='hard_constraints_ok' ordinal='5' />
+            <column datatype='integer' name='valid' ordinal='6' />
+            <column datatype='string' name='status' ordinal='7' />
+            <column datatype='integer' name='hard_violations' ordinal='8' />
+            <column datatype='real' name='seconds' ordinal='9' />
+          </columns>
+        </relation>
+        <metadata-records>
+          <metadata-record class='capability'>
+            <remote-name />
+            <remote-type>0</remote-type>
+            <parent-name>[benchmark_scenarios.csv]</parent-name>
+            <remote-alias />
+            <aggregation>Count</aggregation>
+            <contains-null>true</contains-null>
+            <attributes>
+              <attribute datatype='string' name='character-set'>&quot;UTF-8&quot;</attribute>
+              <attribute datatype='string' name='collation'>&quot;fr_FR&quot;</attribute>
+              <attribute datatype='string' name='currency'>&quot;€&quot;</attribute>
+              <attribute datatype='string' name='decimal-char'>&quot;,&quot;</attribute>
+              <attribute datatype='string' name='header-row'>&quot;true&quot;</attribute>
+              <attribute datatype='string' name='locale'>&quot;fr_FR&quot;</attribute>
+              <attribute datatype='string' name='single-char'>&quot;&quot;</attribute>
+              <attribute datatype='string' name='thousands-char'>&quot; &quot;</attribute>
+            </attributes>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>scenario</remote-name>
+            <remote-type>20</remote-type>
+            <local-name>[scenario]</local-name>
+            <parent-name>[benchmark_scenarios.csv]</parent-name>
+            <remote-alias>scenario</remote-alias>
+            <ordinal>0</ordinal>
+            <local-type>integer</local-type>
+            <aggregation>Sum</aggregation>
+            <contains-null>true</contains-null>
+            <object-id>[benchmark_scenarios.csv_B82C6105C19242D28E365167CF6FA1A1]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>budget_krw</remote-name>
+            <remote-type>20</remote-type>
+            <local-name>[budget_krw]</local-name>
+            <parent-name>[benchmark_scenarios.csv]</parent-name>
+            <remote-alias>budget_krw</remote-alias>
+            <ordinal>1</ordinal>
+            <local-type>integer</local-type>
+            <aggregation>Sum</aggregation>
+            <contains-null>true</contains-null>
+            <object-id>[benchmark_scenarios.csv_B82C6105C19242D28E365167CF6FA1A1]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>planner</remote-name>
+            <remote-type>129</remote-type>
+            <local-name>[planner]</local-name>
+            <parent-name>[benchmark_scenarios.csv]</parent-name>
+            <remote-alias>planner</remote-alias>
+            <ordinal>2</ordinal>
+            <local-type>string</local-type>
+            <aggregation>Count</aggregation>
+            <scale>1</scale>
+            <width>1073741823</width>
+            <contains-null>true</contains-null>
+            <collation flag='0' name='LFR_RFR' />
+            <object-id>[benchmark_scenarios.csv_B82C6105C19242D28E365167CF6FA1A1]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>plan_cost_krw</remote-name>
+            <remote-type>20</remote-type>
+            <local-name>[plan_cost_krw]</local-name>
+            <parent-name>[benchmark_scenarios.csv]</parent-name>
+            <remote-alias>plan_cost_krw</remote-alias>
+            <ordinal>3</ordinal>
+            <local-type>integer</local-type>
+            <aggregation>Sum</aggregation>
+            <contains-null>true</contains-null>
+            <object-id>[benchmark_scenarios.csv_B82C6105C19242D28E365167CF6FA1A1]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>cost_over_budget_pct</remote-name>
+            <remote-type>5</remote-type>
+            <local-name>[cost_over_budget_pct]</local-name>
+            <parent-name>[benchmark_scenarios.csv]</parent-name>
+            <remote-alias>cost_over_budget_pct</remote-alias>
+            <ordinal>4</ordinal>
+            <local-type>real</local-type>
+            <aggregation>Sum</aggregation>
+            <contains-null>true</contains-null>
+            <object-id>[benchmark_scenarios.csv_B82C6105C19242D28E365167CF6FA1A1]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>hard_constraints_ok</remote-name>
+            <remote-type>20</remote-type>
+            <local-name>[hard_constraints_ok]</local-name>
+            <parent-name>[benchmark_scenarios.csv]</parent-name>
+            <remote-alias>hard_constraints_ok</remote-alias>
+            <ordinal>5</ordinal>
+            <local-type>integer</local-type>
+            <aggregation>Sum</aggregation>
+            <contains-null>true</contains-null>
+            <object-id>[benchmark_scenarios.csv_B82C6105C19242D28E365167CF6FA1A1]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>valid</remote-name>
+            <remote-type>20</remote-type>
+            <local-name>[valid]</local-name>
+            <parent-name>[benchmark_scenarios.csv]</parent-name>
+            <remote-alias>valid</remote-alias>
+            <ordinal>6</ordinal>
+            <local-type>integer</local-type>
+            <aggregation>Sum</aggregation>
+            <contains-null>true</contains-null>
+            <object-id>[benchmark_scenarios.csv_B82C6105C19242D28E365167CF6FA1A1]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>status</remote-name>
+            <remote-type>129</remote-type>
+            <local-name>[status]</local-name>
+            <parent-name>[benchmark_scenarios.csv]</parent-name>
+            <remote-alias>status</remote-alias>
+            <ordinal>7</ordinal>
+            <local-type>string</local-type>
+            <aggregation>Count</aggregation>
+            <scale>1</scale>
+            <width>1073741823</width>
+            <contains-null>true</contains-null>
+            <collation flag='0' name='LFR_RFR' />
+            <object-id>[benchmark_scenarios.csv_B82C6105C19242D28E365167CF6FA1A1]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>hard_violations</remote-name>
+            <remote-type>20</remote-type>
+            <local-name>[hard_violations]</local-name>
+            <parent-name>[benchmark_scenarios.csv]</parent-name>
+            <remote-alias>hard_violations</remote-alias>
+            <ordinal>8</ordinal>
+            <local-type>integer</local-type>
+            <aggregation>Sum</aggregation>
+            <contains-null>true</contains-null>
+            <object-id>[benchmark_scenarios.csv_B82C6105C19242D28E365167CF6FA1A1]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>seconds</remote-name>
+            <remote-type>5</remote-type>
+            <local-name>[seconds]</local-name>
+            <parent-name>[benchmark_scenarios.csv]</parent-name>
+            <remote-alias>seconds</remote-alias>
+            <ordinal>9</ordinal>
+            <local-type>real</local-type>
+            <aggregation>Sum</aggregation>
+            <contains-null>true</contains-null>
+            <object-id>[benchmark_scenarios.csv_B82C6105C19242D28E365167CF6FA1A1]</object-id>
+          </metadata-record>
+        </metadata-records>
+      </connection>
+      <aliases enabled='yes' />
+      <column caption='benchmark_scenarios.csv' datatype='table' name='[__tableau_internal_object_id__].[benchmark_scenarios.csv_B82C6105C19242D28E365167CF6FA1A1]' role='measure' type='quantitative' />
+      <column caption='Budget Krw' datatype='integer' name='[budget_krw]' role='measure' type='quantitative' />
+      <column caption='Cost Over Budget Pct' datatype='real' name='[cost_over_budget_pct]' role='measure' type='quantitative' />
+      <column caption='Hard Constraints Ok' datatype='integer' name='[hard_constraints_ok]' role='measure' type='quantitative' />
+      <column caption='Hard Violations' datatype='integer' name='[hard_violations]' role='measure' type='quantitative' />
+      <column caption='Plan Cost Krw' datatype='integer' name='[plan_cost_krw]' role='measure' type='quantitative' />
+      <column caption='Planner' datatype='string' name='[planner]' role='dimension' type='nominal' />
+      <column caption='Scenario' datatype='integer' name='[scenario]' role='measure' type='quantitative' />
+      <column caption='Seconds' datatype='real' name='[seconds]' role='measure' type='quantitative' />
+      <column caption='Status' datatype='string' name='[status]' role='dimension' type='nominal' />
+      <column caption='Valid' datatype='integer' name='[valid]' role='measure' type='quantitative' />
+      <extract count='-1' enabled='true' object-id='' units='records' user-specific='false'>
+        <connection access_mode='readonly' author-locale='fr_FR' class='hyper' dbname='C:/Users/thier/AppData/Local/Temp/TableauTemp/#TableauTemp_1j2u20915o1a290zxogrq0plai5e.hyper' default-settings='hyper' schema='Extract' sslmode='' tablename='Extract' update-time='11/30/2026 07:02:09 AM' username='tableau_internal_user'>
+          <relation name='Extract' table='[Extract].[Extract]' type='table' />
+          <metadata-records>
+            <metadata-record class='column'>
+              <remote-name>scenario</remote-name>
+              <remote-type>20</remote-type>
+              <local-name>[scenario]</local-name>
+              <parent-name>[Extract]</parent-name>
+              <remote-alias>scenario</remote-alias>
+              <ordinal>0</ordinal>
+              <family>benchmark_scenarios.csv</family>
+              <local-type>integer</local-type>
+              <aggregation>Sum</aggregation>
+              <approx-count>12</approx-count>
+              <contains-null>true</contains-null>
+              <object-id>[benchmark_scenarios.csv_B82C6105C19242D28E365167CF6FA1A1]</object-id>
+            </metadata-record>
+            <metadata-record class='column'>
+              <remote-name>budget_krw</remote-name>
+              <remote-type>20</remote-type>
+              <local-name>[budget_krw]</local-name>
+              <parent-name>[Extract]</parent-name>
+              <remote-alias>budget_krw</remote-alias>
+              <ordinal>1</ordinal>
+              <family>benchmark_scenarios.csv</family>
+              <local-type>integer</local-type>
+              <aggregation>Sum</aggregation>
+              <approx-count>5</approx-count>
+              <contains-null>true</contains-null>
+              <object-id>[benchmark_scenarios.csv_B82C6105C19242D28E365167CF6FA1A1]</object-id>
+            </metadata-record>
+            <metadata-record class='column'>
+              <remote-name>planner</remote-name>
+              <remote-type>129</remote-type>
+              <local-name>[planner]</local-name>
+              <parent-name>[Extract]</parent-name>
+              <remote-alias>planner</remote-alias>
+              <ordinal>2</ordinal>
+              <family>benchmark_scenarios.csv</family>
+              <local-type>string</local-type>
+              <aggregation>Count</aggregation>
+              <approx-count>2</approx-count>
+              <contains-null>true</contains-null>
+              <collation flag='0' name='LFR_RFR' />
+              <object-id>[benchmark_scenarios.csv_B82C6105C19242D28E365167CF6FA1A1]</object-id>
+            </metadata-record>
+            <metadata-record class='column'>
+              <remote-name>plan_cost_krw</remote-name>
+              <remote-type>20</remote-type>
+              <local-name>[plan_cost_krw]</local-name>
+              <parent-name>[Extract]</parent-name>
+              <remote-alias>plan_cost_krw</remote-alias>
+              <ordinal>3</ordinal>
+              <family>benchmark_scenarios.csv</family>
+              <local-type>integer</local-type>
+              <aggregation>Sum</aggregation>
+              <approx-count>20</approx-count>
+              <contains-null>true</contains-null>
+              <object-id>[benchmark_scenarios.csv_B82C6105C19242D28E365167CF6FA1A1]</object-id>
+            </metadata-record>
+            <metadata-record class='column'>
+              <remote-name>cost_over_budget_pct</remote-name>
+              <remote-type>5</remote-type>
+              <local-name>[cost_over_budget_pct]</local-name>
+              <parent-name>[Extract]</parent-name>
+              <remote-alias>cost_over_budget_pct</remote-alias>
+              <ordinal>4</ordinal>
+              <family>benchmark_scenarios.csv</family>
+              <local-type>real</local-type>
+              <aggregation>Sum</aggregation>
+              <approx-count>19</approx-count>
+              <contains-null>true</contains-null>
+              <object-id>[benchmark_scenarios.csv_B82C6105C19242D28E365167CF6FA1A1]</object-id>
+            </metadata-record>
+            <metadata-record class='column'>
+              <remote-name>hard_constraints_ok</remote-name>
+              <remote-type>20</remote-type>
+              <local-name>[hard_constraints_ok]</local-name>
+              <parent-name>[Extract]</parent-name>
+              <remote-alias>hard_constraints_ok</remote-alias>
+              <ordinal>5</ordinal>
+              <family>benchmark_scenarios.csv</family>
+              <local-type>integer</local-type>
+              <aggregation>Sum</aggregation>
+              <approx-count>2</approx-count>
+              <contains-null>true</contains-null>
+              <object-id>[benchmark_scenarios.csv_B82C6105C19242D28E365167CF6FA1A1]</object-id>
+            </metadata-record>
+            <metadata-record class='column'>
+              <remote-name>valid</remote-name>
+              <remote-type>20</remote-type>
+              <local-name>[valid]</local-name>
+              <parent-name>[Extract]</parent-name>
+              <remote-alias>valid</remote-alias>
+              <ordinal>6</ordinal>
+              <family>benchmark_scenarios.csv</family>
+              <local-type>integer</local-type>
+              <aggregation>Sum</aggregation>
+              <approx-count>2</approx-count>
+              <contains-null>true</contains-null>
+              <object-id>[benchmark_scenarios.csv_B82C6105C19242D28E365167CF6FA1A1]</object-id>
+            </metadata-record>
+            <metadata-record class='column'>
+              <remote-name>status</remote-name>
+              <remote-type>129</remote-type>
+              <local-name>[status]</local-name>
+              <parent-name>[Extract]</parent-name>
+              <remote-alias>status</remote-alias>
+              <ordinal>7</ordinal>
+              <family>benchmark_scenarios.csv</family>
+              <local-type>string</local-type>
+              <aggregation>Count</aggregation>
+              <approx-count>4</approx-count>
+              <contains-null>true</contains-null>
+              <collation flag='0' name='LFR_RFR' />
+              <object-id>[benchmark_scenarios.csv_B82C6105C19242D28E365167CF6FA1A1]</object-id>
+            </metadata-record>
+            <metadata-record class='column'>
+              <remote-name>hard_violations</remote-name>
+              <remote-type>20</remote-type>
+              <local-name>[hard_violations]</local-name>
+              <parent-name>[Extract]</parent-name>
+              <remote-alias>hard_violations</remote-alias>
+              <ordinal>8</ordinal>
+              <family>benchmark_scenarios.csv</family>
+              <local-type>integer</local-type>
+              <aggregation>Sum</aggregation>
+              <approx-count>11</approx-count>
+              <contains-null>true</contains-null>
+              <object-id>[benchmark_scenarios.csv_B82C6105C19242D28E365167CF6FA1A1]</object-id>
+            </metadata-record>
+            <metadata-record class='column'>
+              <remote-name>seconds</remote-name>
+              <remote-type>5</remote-type>
+              <local-name>[seconds]</local-name>
+              <parent-name>[Extract]</parent-name>
+              <remote-alias>seconds</remote-alias>
+              <ordinal>9</ordinal>
+              <family>benchmark_scenarios.csv</family>
+              <local-type>real</local-type>
+              <aggregation>Sum</aggregation>
+              <approx-count>20</approx-count>
+              <contains-null>true</contains-null>
+              <object-id>[benchmark_scenarios.csv_B82C6105C19242D28E365167CF6FA1A1]</object-id>
+            </metadata-record>
+          </metadata-records>
+        </connection>
+      </extract>
+      <layout dim-ordering='alphabetic' measure-ordering='alphabetic' show-structure='true' />
+      <semantic-values>
+        <semantic-value key='[Country].[Name]' value='&quot;France&quot;' />
+      </semantic-values>
+      <date-options start-of-week='monday' />
+      <object-graph>
+        <objects>
+          <object caption='benchmark_scenarios.csv' id='benchmark_scenarios.csv_B82C6105C19242D28E365167CF6FA1A1'>
+            <properties context=''>
+              <relation connection='textscan.1cr1a4z1jsg2zd1b1e2lk1nehi2a' name='benchmark_scenarios.csv' table='[benchmark_scenarios#csv]' type='table'>
+                <columns character-set='UTF-8' header='yes' locale='fr_FR'>
+                  <column datatype='integer' name='scenario' ordinal='0' />
+                  <column datatype='integer' name='budget_krw' ordinal='1' />
+                  <column datatype='string' name='planner' ordinal='2' />
+                  <column datatype='integer' name='plan_cost_krw' ordinal='3' />
+                  <column datatype='real' name='cost_over_budget_pct' ordinal='4' />
+                  <column datatype='integer' name='hard_constraints_ok' ordinal='5' />
+                  <column datatype='integer' name='valid' ordinal='6' />
+                  <column datatype='string' name='status' ordinal='7' />
+                  <column datatype='integer' name='hard_violations' ordinal='8' />
+                  <column datatype='real' name='seconds' ordinal='9' />
+                </columns>
+              </relation>
+            </properties>
+            <properties context='extract'>
+              <relation name='Extract' table='[Extract].[Extract]' type='table' />
+            </properties>
+          </object>
+        </objects>
+      </object-graph>
+    </datasource>
+    <datasource caption='student_scores' inline='true' name='federated.17vcssl0ufudpa11cvteg0il2c5z' version='18.1'>
+      <connection class='federated'>
+        <named-connections>
+          <named-connection caption='student_scores' name='textscan.0hjzghd03jk80k18vsb1n0394eo6'>
+            <connection class='textscan' directory='C:/Users/thier/Downloads/DormMeal_v1.3.0/DormMeal/docs/figures/data' filename='student_scores.csv' password='' server='' />
+          </named-connection>
+        </named-connections>
+        <relation connection='textscan.0hjzghd03jk80k18vsb1n0394eo6' name='student_scores.csv' table='[student_scores#csv]' type='table'>
+          <columns character-set='UTF-8' header='yes' locale='fr_FR'>
+            <column datatype='string' name='student' ordinal='0' />
+            <column datatype='string' name='criterion' ordinal='1' />
+            <column datatype='integer' name='score' ordinal='2' />
+          </columns>
+        </relation>
+        <metadata-records>
+          <metadata-record class='capability'>
+            <remote-name />
+            <remote-type>0</remote-type>
+            <parent-name>[student_scores.csv]</parent-name>
+            <remote-alias />
+            <aggregation>Count</aggregation>
+            <contains-null>true</contains-null>
+            <attributes>
+              <attribute datatype='string' name='character-set'>&quot;UTF-8&quot;</attribute>
+              <attribute datatype='string' name='collation'>&quot;fr_FR&quot;</attribute>
+              <attribute datatype='string' name='currency'>&quot;€&quot;</attribute>
+              <attribute datatype='string' name='decimal-char'>&quot;,&quot;</attribute>
+              <attribute datatype='string' name='header-row'>&quot;true&quot;</attribute>
+              <attribute datatype='string' name='locale'>&quot;fr_FR&quot;</attribute>
+              <attribute datatype='string' name='single-char'>&quot;&quot;</attribute>
+              <attribute datatype='string' name='thousands-char'>&quot; &quot;</attribute>
+            </attributes>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>student</remote-name>
+            <remote-type>129</remote-type>
+            <local-name>[student]</local-name>
+            <parent-name>[student_scores.csv]</parent-name>
+            <remote-alias>student</remote-alias>
+            <ordinal>0</ordinal>
+            <local-type>string</local-type>
+            <aggregation>Count</aggregation>
+            <scale>1</scale>
+            <width>1073741823</width>
+            <contains-null>true</contains-null>
+            <collation flag='0' name='LFR_RFR' />
+            <object-id>[student_scores.csv_CAFC0A3C31804E17A2C188C4C7C1EFD9]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>criterion</remote-name>
+            <remote-type>129</remote-type>
+            <local-name>[criterion]</local-name>
+            <parent-name>[student_scores.csv]</parent-name>
+            <remote-alias>criterion</remote-alias>
+            <ordinal>1</ordinal>
+            <local-type>string</local-type>
+            <aggregation>Count</aggregation>
+            <scale>1</scale>
+            <width>1073741823</width>
+            <contains-null>true</contains-null>
+            <collation flag='0' name='LFR_RFR' />
+            <object-id>[student_scores.csv_CAFC0A3C31804E17A2C188C4C7C1EFD9]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>score</remote-name>
+            <remote-type>20</remote-type>
+            <local-name>[score]</local-name>
+            <parent-name>[student_scores.csv]</parent-name>
+            <remote-alias>score</remote-alias>
+            <ordinal>2</ordinal>
+            <local-type>integer</local-type>
+            <aggregation>Sum</aggregation>
+            <contains-null>true</contains-null>
+            <object-id>[student_scores.csv_CAFC0A3C31804E17A2C188C4C7C1EFD9]</object-id>
+          </metadata-record>
+        </metadata-records>
+      </connection>
+      <aliases enabled='yes' />
+      <column caption='student_scores.csv' datatype='table' name='[__tableau_internal_object_id__].[student_scores.csv_CAFC0A3C31804E17A2C188C4C7C1EFD9]' role='measure' type='quantitative' />
+      <column caption='Criterion' datatype='string' name='[criterion]' role='dimension' type='nominal' />
+      <column caption='Score' datatype='integer' name='[score]' role='measure' type='quantitative' />
+      <column caption='Student' datatype='string' name='[student]' role='dimension' type='nominal' />
+      <extract count='-1' enabled='true' object-id='' units='records' user-specific='false'>
+        <connection access_mode='readonly' author-locale='fr_FR' class='hyper' dbname='C:/Users/thier/AppData/Local/Temp/TableauTemp/#TableauTemp_13hfj2y0hmq1vf1047rc91hk52f4.hyper' default-settings='hyper' schema='Extract' sslmode='' tablename='Extract' update-time='11/30/2026 07:04:48 AM' username='tableau_internal_user'>
+          <relation name='Extract' table='[Extract].[Extract]' type='table' />
+          <metadata-records>
+            <metadata-record class='column'>
+              <remote-name>student</remote-name>
+              <remote-type>129</remote-type>
+              <local-name>[student]</local-name>
+              <parent-name>[Extract]</parent-name>
+              <remote-alias>student</remote-alias>
+              <ordinal>0</ordinal>
+              <family>student_scores.csv</family>
+              <local-type>string</local-type>
+              <aggregation>Count</aggregation>
+              <approx-count>4</approx-count>
+              <contains-null>true</contains-null>
+              <collation flag='0' name='LFR_RFR' />
+              <object-id>[student_scores.csv_CAFC0A3C31804E17A2C188C4C7C1EFD9]</object-id>
+            </metadata-record>
+            <metadata-record class='column'>
+              <remote-name>criterion</remote-name>
+              <remote-type>129</remote-type>
+              <local-name>[criterion]</local-name>
+              <parent-name>[Extract]</parent-name>
+              <remote-alias>criterion</remote-alias>
+              <ordinal>1</ordinal>
+              <family>student_scores.csv</family>
+              <local-type>string</local-type>
+              <aggregation>Count</aggregation>
+              <approx-count>4</approx-count>
+              <contains-null>true</contains-null>
+              <collation flag='0' name='LFR_RFR' />
+              <object-id>[student_scores.csv_CAFC0A3C31804E17A2C188C4C7C1EFD9]</object-id>
+            </metadata-record>
+            <metadata-record class='column'>
+              <remote-name>score</remote-name>
+              <remote-type>20</remote-type>
+              <local-name>[score]</local-name>
+              <parent-name>[Extract]</parent-name>
+              <remote-alias>score</remote-alias>
+              <ordinal>2</ordinal>
+              <family>student_scores.csv</family>
+              <local-type>integer</local-type>
+              <aggregation>Sum</aggregation>
+              <approx-count>4</approx-count>
+              <contains-null>true</contains-null>
+              <object-id>[student_scores.csv_CAFC0A3C31804E17A2C188C4C7C1EFD9]</object-id>
+            </metadata-record>
+          </metadata-records>
+        </connection>
+      </extract>
+      <layout dim-ordering='alphabetic' measure-ordering='alphabetic' show-structure='true' />
+      <semantic-values>
+        <semantic-value key='[Country].[Name]' value='&quot;France&quot;' />
+      </semantic-values>
+      <date-options start-of-week='monday' />
+      <object-graph>
+        <objects>
+          <object caption='student_scores.csv' id='student_scores.csv_CAFC0A3C31804E17A2C188C4C7C1EFD9'>
+            <properties context=''>
+              <relation connection='textscan.0hjzghd03jk80k18vsb1n0394eo6' name='student_scores.csv' table='[student_scores#csv]' type='table'>
+                <columns character-set='UTF-8' header='yes' locale='fr_FR'>
+                  <column datatype='string' name='student' ordinal='0' />
+                  <column datatype='string' name='criterion' ordinal='1' />
+                  <column datatype='integer' name='score' ordinal='2' />
+                </columns>
+              </relation>
+            </properties>
+            <properties context='extract'>
+              <relation name='Extract' table='[Extract].[Extract]' type='table' />
+            </properties>
+          </object>
+        </objects>
+      </object-graph>
+    </datasource>
+  </datasources>
+  <worksheets>
+    <worksheet name='Feuille 1'>
+      <layout-options>
+        <title>
+          <formatted-text>
+            <run>Plan cost above (+) or below (-) the weekly budget, in %  |  12 benchmark scenarios (4 DormMeal scenarios have no plan)</run>
+          </formatted-text>
+        </title>
+      </layout-options>
+      <table>
+        <view>
+          <datasources>
+            <datasource caption='benchmark_scenarios' name='federated.1dkzdlv1pwv0bg12y01d913t3mb4' />
+          </datasources>
+          <datasource-dependencies datasource='federated.1dkzdlv1pwv0bg12y01d913t3mb4'>
+            <column caption='Cost Over Budget Pct' datatype='real' name='[cost_over_budget_pct]' role='measure' type='quantitative' />
+            <column-instance column='[planner]' derivation='None' name='[none:planner:nk]' pivot='key' type='nominal' />
+            <column-instance column='[scenario]' derivation='None' name='[none:scenario:ok]' pivot='key' type='ordinal' />
+            <column caption='Planner' datatype='string' name='[planner]' role='dimension' type='nominal' />
+            <column caption='Scenario' datatype='integer' name='[scenario]' role='measure' type='quantitative' />
+            <column-instance column='[cost_over_budget_pct]' derivation='Sum' name='[sum:cost_over_budget_pct:qk]' pivot='key' type='quantitative' />
+          </datasource-dependencies>
+          <aggregation value='true' />
+        </view>
+        <style />
+        <panes>
+          <pane selection-relaxation-option='selection-relaxation-allow'>
+            <view>
+              <breakdown value='auto' />
+            </view>
+            <mark class='Automatic' />
+            <encodings>
+              <color column='[federated.1dkzdlv1pwv0bg12y01d913t3mb4].[none:planner:nk]' />
+            </encodings>
+          </pane>
+        </panes>
+        <rows>[federated.1dkzdlv1pwv0bg12y01d913t3mb4].[sum:cost_over_budget_pct:qk]</rows>
+        <cols>([federated.1dkzdlv1pwv0bg12y01d913t3mb4].[none:planner:nk] / [federated.1dkzdlv1pwv0bg12y01d913t3mb4].[none:scenario:ok])</cols>
+      </table>
+      <simple-id uuid='{0C77BB12-FD75-4A9C-8614-EFDAF991D6CD}' />
+    </worksheet>
+    <worksheet name='Feuille 1 (2)'>
+      <layout-options>
+        <title>
+          <formatted-text>
+            <run>Hard-constraint violations per plan (allergen, equipment, budget, store, variety)  |  same Verifier for both planners</run>
+          </formatted-text>
+        </title>
+      </layout-options>
+      <table>
+        <view>
+          <datasources>
+            <datasource caption='benchmark_scenarios' name='federated.1dkzdlv1pwv0bg12y01d913t3mb4' />
+          </datasources>
+          <datasource-dependencies datasource='federated.1dkzdlv1pwv0bg12y01d913t3mb4'>
+            <column caption='Hard Violations' datatype='integer' name='[hard_violations]' role='measure' type='quantitative' />
+            <column-instance column='[planner]' derivation='None' name='[none:planner:nk]' pivot='key' type='nominal' />
+            <column-instance column='[scenario]' derivation='None' name='[none:scenario:ok]' pivot='key' type='ordinal' />
+            <column caption='Planner' datatype='string' name='[planner]' role='dimension' type='nominal' />
+            <column caption='Scenario' datatype='integer' name='[scenario]' role='measure' type='quantitative' />
+            <column-instance column='[hard_violations]' derivation='Sum' name='[sum:hard_violations:qk]' pivot='key' type='quantitative' />
+          </datasource-dependencies>
+          <aggregation value='true' />
+        </view>
+        <style />
+        <panes>
+          <pane selection-relaxation-option='selection-relaxation-allow'>
+            <view>
+              <breakdown value='auto' />
+            </view>
+            <mark class='Automatic' />
+            <encodings>
+              <color column='[federated.1dkzdlv1pwv0bg12y01d913t3mb4].[none:planner:nk]' />
+            </encodings>
+          </pane>
+        </panes>
+        <rows>[federated.1dkzdlv1pwv0bg12y01d913t3mb4].[sum:hard_violations:qk]</rows>
+        <cols>([federated.1dkzdlv1pwv0bg12y01d913t3mb4].[none:planner:nk] / [federated.1dkzdlv1pwv0bg12y01d913t3mb4].[none:scenario:ok])</cols>
+      </table>
+      <simple-id uuid='{20B2D30E-6DF4-47C6-AB1D-5141FD3E1829}' />
+    </worksheet>
+    <worksheet name='Feuille 3'>
+      <layout-options>
+        <title>
+          <formatted-text>
+            <run>Student test: scores from 1 to 5 given by 4 dorm students after looking at their own plan</run>
+          </formatted-text>
+        </title>
+      </layout-options>
+      <table>
+        <view>
+          <datasources>
+            <datasource caption='student_scores' name='federated.17vcssl0ufudpa11cvteg0il2c5z' />
+          </datasources>
+          <datasource-dependencies datasource='federated.17vcssl0ufudpa11cvteg0il2c5z'>
+            <column caption='Criterion' datatype='string' name='[criterion]' role='dimension' type='nominal' />
+            <column-instance column='[criterion]' derivation='None' name='[none:criterion:nk]' pivot='key' type='nominal' />
+            <column-instance column='[student]' derivation='None' name='[none:student:nk]' pivot='key' type='nominal' />
+            <column caption='Score' datatype='integer' name='[score]' role='measure' type='quantitative' />
+            <column caption='Student' datatype='string' name='[student]' role='dimension' type='nominal' />
+            <column-instance column='[score]' derivation='Sum' name='[sum:score:qk]' pivot='key' type='quantitative' />
+          </datasource-dependencies>
+          <aggregation value='true' />
+        </view>
+        <style />
+        <panes>
+          <pane selection-relaxation-option='selection-relaxation-allow'>
+            <view>
+              <breakdown value='auto' />
+            </view>
+            <mark class='Automatic' />
+            <encodings>
+              <color column='[federated.17vcssl0ufudpa11cvteg0il2c5z].[none:student:nk]' />
+            </encodings>
+          </pane>
+        </panes>
+        <rows>[federated.17vcssl0ufudpa11cvteg0il2c5z].[sum:score:qk]</rows>
+        <cols>([federated.17vcssl0ufudpa11cvteg0il2c5z].[none:criterion:nk] / [federated.17vcssl0ufudpa11cvteg0il2c5z].[none:student:nk])</cols>
+      </table>
+      <simple-id uuid='{8CECE38C-48C4-4CD9-BC43-1094E26DF15A}' />
+    </worksheet>
+  </worksheets>
+  <windows saved-dpi-scale-factor='1.5' source-height='75'>
+    <window class='worksheet' name='Feuille 1'>
+      <cards>
+        <edge name='left'>
+          <strip size='160'>
+            <card type='pages' />
+            <card type='filters' />
+            <card type='marks' />
+          </strip>
+        </edge>
+        <edge name='top'>
+          <strip size='2147483647'>
+            <card type='columns' />
+          </strip>
+          <strip size='2147483647'>
+            <card type='rows' />
+          </strip>
+          <strip size='30'>
+            <card type='title' />
+          </strip>
+        </edge>
+        <edge name='right'>
+          <strip size='170'>
+            <card pane-specification-id='0' param='[federated.1dkzdlv1pwv0bg12y01d913t3mb4].[none:planner:nk]' type='color' />
+          </strip>
+        </edge>
+      </cards>
+      <viewpoint>
+        <highlight>
+          <color-one-way>
+            <field>[federated.1dkzdlv1pwv0bg12y01d913t3mb4].[none:planner:nk]</field>
+          </color-one-way>
+        </highlight>
+      </viewpoint>
+      <simple-id uuid='{59CEE606-2CF3-4DD4-9C48-691FA03862F4}' />
+    </window>
+    <window class='worksheet' name='Feuille 1 (2)'>
+      <cards>
+        <edge name='left'>
+          <strip size='160'>
+            <card type='pages' />
+            <card type='filters' />
+            <card type='marks' />
+          </strip>
+        </edge>
+        <edge name='top'>
+          <strip size='2147483647'>
+            <card type='columns' />
+          </strip>
+          <strip size='2147483647'>
+            <card type='rows' />
+          </strip>
+          <strip size='30'>
+            <card type='title' />
+          </strip>
+        </edge>
+        <edge name='right'>
+          <strip size='170'>
+            <card pane-specification-id='0' param='[federated.1dkzdlv1pwv0bg12y01d913t3mb4].[none:planner:nk]' type='color' />
+          </strip>
+        </edge>
+      </cards>
+      <viewpoint>
+        <highlight>
+          <color-one-way>
+            <field>[federated.1dkzdlv1pwv0bg12y01d913t3mb4].[none:planner:nk]</field>
+          </color-one-way>
+        </highlight>
+      </viewpoint>
+      <simple-id uuid='{A6D46AF0-88F5-4D59-9300-F36DC904F00F}' />
+    </window>
+    <window class='worksheet' maximized='true' name='Feuille 3'>
+      <cards>
+        <edge name='left'>
+          <strip size='160'>
+            <card type='pages' />
+            <card type='filters' />
+            <card type='marks' />
+          </strip>
+        </edge>
+        <edge name='top'>
+          <strip size='2147483647'>
+            <card type='columns' />
+          </strip>
+          <strip size='2147483647'>
+            <card type='rows' />
+          </strip>
+          <strip size='30'>
+            <card type='title' />
+          </strip>
+        </edge>
+        <edge name='right'>
+          <strip size='170'>
+            <card pane-specification-id='0' param='[federated.17vcssl0ufudpa11cvteg0il2c5z].[none:student:nk]' type='color' />
+          </strip>
+        </edge>
+      </cards>
+      <viewpoint>
+        <highlight>
+          <color-one-way>
+            <field>[federated.17vcssl0ufudpa11cvteg0il2c5z].[none:criterion:nk]</field>
+            <field>[federated.17vcssl0ufudpa11cvteg0il2c5z].[none:student:nk]</field>
+          </color-one-way>
+        </highlight>
+      </viewpoint>
+      <simple-id uuid='{E6CDE8D0-CC71-43A3-AB02-99F0A34FD7FA}' />
+    </window>
+  </windows>
+  <thumbnails>
+    <thumbnail height='192' name='Feuille 1' width='192'>
+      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
+      PMUuivWvptUAAAAASUVORK5CYII=
+    </thumbnail>
+    <thumbnail height='192' name='Feuille 1 (2)' width='192'>
+      iVBORw0KGgoAAAANSUhEUgAAAMAAAADACAYAAABS3GwHAAAACXBIWXMAABYlAAAWJQFJUiTw
+      AAALUElEQVR4nO3d21Mb1x0H8O/uSmIlgZC5ipsBYYOvceNk6tTtpNNM+tBpPdPpdKZ9bvuf
+      5a3NtH1qZ9qmTdKkScbxBWwgBiKQuBohhJCQtLqc0wdyefCSYWXt2sv5fmZ4gZXmB+x3L2fP
+      70iTUkoQKUpv1xsxR+RHbQtAqVRq11sROSal/OarZlkQ4nQH5IDLdRF5YmP+I7zzz8fo7+7C
+      hZEuXP7Bz6CVsoj1DUITDRQLB4j39qNeLaNUraO/N471zDoDQGeDFAKJkfOwcpuQ6IJ1lMeD
+      //0XGwcS5/QSBge70TCHsfRkASYEpqfHUNPM9l0CEb1o8Z5+/O4Pv0dIAzKLs9Biw+jQG+iI
+      9eL1m9eBhsD41CWMj/SjWCwgX7SgtWsUqFgsoqurqx1vReRYtXSAqmYiHjVRyO8hGDLxZDmF
+      xFACAV3DuVgUh0c1CAC6qKOrO4b5uUcMwEtBSnz9T9A07RSby6+2BaS0f02z0YBmGNBP8X4q
+      4yXQy6Cyjw8+fYD79+7hyGqiclREtdaAEAKNeh2NZhPFYhF1q4pytYblx3extLaDRnkff/37
+      fyClRKFQgJQSVrUCq9ZAdnUNpVOOhKiMZ4CXQXkPT/Z1XOwReJzKQmgBoFZCUG+iYXRBWAWc
+      i3diMycQMuroiUVRa0qYhoZ8xUIspCPc1YViFTBRwUrmKa6ODiOaTCJm8Bj3XfjXeUlIKZDJ
+      bCMe60A0dg4doSAQMHH50kWYHRGMjQ6jv38QphkEAESCOgp1iaChoXhYQOGwjE5TIJuvIxbt
+      eMG/jX8EgPY8xf36IQS1oCOGgJVGV2ICPd2d2NlMQxscQSwcQkDXcH5yElowhNGEhBARGJqG
+      jqCBuCVgaALhoI5UegPxniHI+gYCkQR6Oo+34//ku2ny2HM/yS2Xy4hEIm0qi8gbAeB4FOFU
+      1+9SomaV0UAIjUoBe/lDdES6MJLoBwDeA5DvOLoHkBBYXZ7HVraEzu5zGBtJILe351ZtRK5z
+      FABNMzA1NQkNgK4b2EyvYeLCtEulEbnP2RmgWcPKyio2Mquw6nWU6hpipuFWbUSu43MAUhqf
+      A5DSGABSGgNASmMASGkMACmNASClMQCktOcKAGcakt85exIsm1h8+Bk2douolQ8w92ge29l9
+      t2ojcp3DZVF0XLiYRGa/gZXtFIygiWZTQIjjr0aj4U6VRC5xFABN0/B1j3Ug2IHzM1ewsriA
+      0UQfdF1HIMBlhshfHO2xsllDKr2LalPHxakkVhbnEe8dcKs2ItdxMhwpjcOgpDQGgJTGAJDS
+      GABSGgNASmMASGkMACmNASClMQCkNAaAlMYAkNJa6gdY3y2ikt/E53OL2GE/APlYy/0AB8VD
+      BAI6gsEg+wHIt1ruBxiYmEZC1zE7N4feGzfYD0C+1HI/QN5sYC+Xw+DQmFu1EbmO/QCkNI4C
+      kdIYAFIaA0BKYwBIaQwAKY0BIKUxAKQ0BoCUxgCQ0hgAUprjAEghIMTx7Akhmmg2RduLIvJK
+      C/0AnyC1eQApJZ7M38fictqt2ohc53A6tIHpS9NI54D87gbC8UEclersByDfcjYdWgpYloVa
+      rYmaoaFROUQ2V8FVfYr9AORLzvZY2cT+YRPRoEDv4HkMDg1h9DyP+uRf7AcgpXEYlJTGAJDS
+      GABSGgNASmMASGkMACmNASClMQCkNAaAlMYAkNKcBUBKlIsHKFVqqFWPsLy0hEKp4lJpRO5z
+      1g8Age2NFJ7uHUFKHROTE0itLLtUGpH7HPcDjI+PIZ0DQmYITx4/QjAcYz8A+Zbj5dG//DKN
+      pyUD0UAChhlFuVKBruvsByBfan06tJRoCgHdMKCB06HJn1o/ZGsaDMNoYylE3uMwKCmNASCl
+      MQCkNAaAlMYAkNIYAFIaA0BKYwBIaQwAKY0BIKU5XBxXYj31BcyecXQaVaxtPkW0K47x0SG3
+      6iNylcO5QAKxWAS5koWeoRimL0Qw/ySF8yMJSCkhBD8sg/zFcT9AZzSCXBVoWiXML6/j2rWr
+      AI7PDm1aZ5fIM877AVa3cGjp0CwT4XAIT3ezGBsehK7rnB1KvsPl0UlpHAUipTEApDQGgJTG
+      AJDSGABSGgNASmMASGkMACmNASClMQCkNAaAlOZseXQpkV5ZwG6+jGbdwv2Hc27VReQJh/0A
+      EvHuTuyVLMTDJoIdoePvfjUVmv0A5DcO+wF0RKNh7FWBkBlGKPDt9Gf2A5AfOe8HWNtC0TKQ
+      7wQK+TzW1rcwMTbMfgDyJfYDkNI4CkRKYwBIaQwAKY0BIKUxAKQ0BoCUxgCQ0hgAUhoDQEpj
+      AEhpzxUATn4jv3P4+QBNLD68i+jQFcSNIlLb+4h2dmM6ed6t+ohc5bAfQMf0zBTSuSa29g/w
+      vVeuYX5+AUIICCHQaDTcqZLIJQ77AbRvX6gB1bqAlBK6rkPXdQQCDvNE9II57gdIZbKoCx3J
+      ZBKrS4sYGZt0qzYi17EfgJTGYVBSGgNASmMASGkn3gRXq1U06xaEHkJXNOxlTUSesQ+AlPj3
+      e++hVMhBj5zDr395x+OyiLxx4hkgHtbQO/p9hETVy3qIPHXiPUCxdIS1L2Zx1OBtAp1dJ54B
+      yjWJ27dvIxzl2D6dXfaHdw24Mj2JDz74ENmDosclEXnHPgASuD87j1u3Xsfs/Qcel0TknRMv
+      8Pvinbh37wHi/QO2P5dSIL+/j4ZgTwD5l20Atne2MZ68iPHxcSTHRmxfuLayhHK1gsUvllwt
+      kMhNtjfBwWAQRxULQ0ND2C8cABh7ZptQMIBCoYjCYZH9AORbtgEoZtfxx3f/gplLM4j2jeLm
+      jevPbNOXGEZHsQipBdgPQL51wnRoiY1MBiEzjA4zgu5Y5zNb1GtV5PYL6B8YgKFrnA5NvnTC
+      VAjg4/f/hd1CBf0jE/jtr37xzCbBkIlEwnS7PiJXnXjNMjFzDfGdDA61oJf1EHnKJgASn7z/
+      D2zsHQIARpL2o0BEZ4HtMOitH7+Nm1cvwjAMDPT3eV0TkWdsAqBB13TcnV3EnTs/x73PPva+
+      KiKPnDgX6HJyBO+++2dMX3vV45KIvGMbgMXFRZTLFQQCAVTKZa9rIvKMbQA6Qzo29woYGpvE
+      tUtTXtdE5BnbAIwmZ/CTN28jvXAX7/zpb17XROQZ2+cADz/7EFuFBt668xsk+nq8ronIM1wZ
+      jpRm+yDswacf4dHSKvr6+hDs7MFP33zjma3qVhmra+voHRxGb5w7PvmT7XOAV2/9CEFDw82b
+      r2JvZ9P2hZlUCn1DI1hPr7lbIZGL7OcCacBrN65hbu4RfvzW27abRKIRbK2nYYRM9gOQb504
+      Ge7x7EOMv/IGDDRtf94UAoFAAPUmPx+A/OvEPfbGzdeQ2dnBbqgDgzYjQaMTUxBCQtO5bhD5
+      14n9AJ/fvYu9Qwt9B2Vcn0nabKRB1zWb7xP5x4lngMlL13GO/QB0xtkGYGnhAbK7TyH0MCYn
+      xr2uicgztgEYT16CLGWRaozi8hQDQGeXbQCWF2dx9/4C8mIDMVPgh689uyoE0VlgOxVCCPHN
+      p8Brmgb9FCM9nApBfmR7BjjNDk90FnBPJ6UxAKQ0BoCUxgCQ0lqevXaQ28Vu7gBWQ+L6lZl2
+      1kTkmZYDEO8dgBnSkdmrQUr5zZRoIj9p/RJISny5toWpiSEAx88LiPym5TOAlA3EewdgfLXj
+      n/aBGdHLhE3xpDQesklpDAApjQEgpTEApDQGgJTGAJDSGABSGgNASmMASGkMACntuQLQplkU
+      RC9MywE4Oshi9tECtrP77ayHyFMtzwZdXcsgFDJRKVe4PDr5VssBiIRN9I1PI7OyBF0f4fLo
+      5EstXwJNXJjGTnoFg8Oj7ayHyFPsByClcRiUlMYAkNIYAFLa/wHGIFSbT/HC+gAAAABJRU5E
+      rkJggg==
+    </thumbnail>
+    <thumbnail height='192' name='Feuille 3' width='192'>
+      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
+    </thumbnail>
+  </thumbnails>
+</workbook>

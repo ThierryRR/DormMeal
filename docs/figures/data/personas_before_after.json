@@ -1,0 +1,107 @@
+[
+ {
+  "student": "Thierry Rosano",
+  "budget": 70000,
+  "before": {
+   "cost": 69400,
+   "weak_meals": 5,
+   "rice_alone": 2,
+   "candy_items": 4,
+   "gap_days": 3,
+   "hard": []
+  },
+  "after": {
+   "cost": 68900,
+   "weak_meals": 0,
+   "rice_alone": 0,
+   "candy_items": 4,
+   "gap_days": 2,
+   "hard": []
+  },
+  "after_status": "planned"
+ },
+ {
+  "student": "Josselin Tual",
+  "budget": 55000,
+  "before": {
+   "cost": 44600,
+   "weak_meals": 2,
+   "rice_alone": 0,
+   "candy_items": 4,
+   "gap_days": 0,
+   "hard": []
+  },
+  "after": {
+   "cost": 41400,
+   "weak_meals": 0,
+   "rice_alone": 0,
+   "candy_items": 4,
+   "gap_days": 0,
+   "hard": []
+  },
+  "after_status": "planned"
+ },
+ {
+  "student": "Joshua Hoorpah",
+  "budget": 65000,
+  "before": {
+   "cost": 64900,
+   "weak_meals": 4,
+   "rice_alone": 5,
+   "candy_items": 0,
+   "gap_days": 4,
+   "hard": []
+  },
+  "after": {
+   "cost": 65000,
+   "weak_meals": 2,
+   "rice_alone": 2,
+   "candy_items": 0,
+   "gap_days": 3,
+   "hard": []
+  },
+  "after_status": "planned"
+ },
+ {
+  "student": "Matheo Suhr",
+  "budget": 50000,
+  "before": {
+   "cost": 43700,
+   "weak_meals": 0,
+   "rice_alone": 0,
+   "candy_items": 3,
+   "gap_days": 0,
+   "hard": []
+  },
+  "after": {
+   "cost": 44300,
+   "weak_meals": 0,
+   "rice_alone": 0,
+   "candy_items": 2,
+   "gap_days": 0,
+   "hard": []
+  },
+  "after_status": "planned"
+ },
+ {
+  "student": "Timur Hasanov",
+  "budget": 85000,
+  "before": {
+   "cost": 80110,
+   "weak_meals": 6,
+   "rice_alone": 3,
+   "candy_items": 3,
+   "gap_days": 0,
+   "hard": []
+  },
+  "after": {
+   "cost": 73920,
+   "weak_meals": 1,
+   "rice_alone": 0,
+   "candy_items": 5,
+   "gap_days": 2,
+   "hard": []
+  },
+  "after_status": "planned"
+ }
+]
