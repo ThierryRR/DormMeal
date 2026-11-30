@@ -18,6 +18,7 @@ from .models import Constraints, Event, MealPlan, MealSlot, Product, Verificatio
 from .optimizer import optimize
 from .events import apply_event, parse_event
 from .parser import parse_request
+from .relaxer import describe, suggest_relaxations
 from .tools import paid_units, search_for_constraints
 from .verifier import day_factor, verify
 
@@ -36,17 +37,20 @@ class AgentState:
     assumptions: list[str] = field(default_factory=list)
     trace: list[str] = field(default_factory=list)
     used_llm: bool = False
+    relaxations: list = field(default_factory=list)
 
     def log(self, node: str, info: str, t0: float):
         self.trace.append(f"{node}: {info} ({time.time() - t0:.2f}s)")
 
 
 class DormMealAgent:
-    def __init__(self, catalog: Iterable[Product], use_llm: bool = True, time_limit_s: float = 20.0):
+    def __init__(self, catalog: Iterable[Product], use_llm: bool = True, time_limit_s: float = 20.0,
+                 relax: bool = True):
         self.catalog = list(catalog)
         self.by_id = {p.product_id: p for p in self.catalog}
         self.use_llm = use_llm
         self.time_limit_s = time_limit_s
+        self.relax = relax
 
     # ---------------- nodes ----------------
     def plan(self, text: str = "", constraints: Optional[Constraints] = None, locked=None) -> AgentState:
@@ -75,7 +79,11 @@ class DormMealAgent:
         r = optimize(self.catalog, c, locked=locked, time_limit_s=self.time_limit_s, previous=previous)
         s.log("optimize", f"status={r.status} nutrition_penalty={r.nutrition_penalty}", t0)
         if r.plan is None:
-            s.status, s.message = "infeasible", r.message
+            t0 = time.time()
+            s.relaxations = suggest_relaxations(self.catalog, c, locked=locked) if self.relax else []
+            s.log("relax", f"{len(s.relaxations)} options", t0)
+            s.status = "infeasible"
+            s.message = r.message + ("\n" + describe(s.relaxations) if self.relax else "")
             return s
 
         t0 = time.time()

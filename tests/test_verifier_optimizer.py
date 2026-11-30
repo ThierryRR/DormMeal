@@ -106,6 +106,42 @@ def test_optimizer_no_candidates():
     assert r.status == "infeasible" and "No product" in r.message
 
 
+FULL = load_catalog_csv(Path(__file__).resolve().parent.parent / "data" / "catalog.csv")
+FULL_BY_ID = {p.product_id: p for p in FULL}
+
+
+@pytest.fixture(scope="module")
+def full_plan_mw():
+    c = Constraints(weekly_budget_krw=80000, equipment=["microwave"])
+    return c, optimize(FULL, c, time_limit_s=20)
+
+
+def test_optimizer_finds_a_plan_on_the_full_catalog(full_plan_mw):
+    c, r = full_plan_mw
+    assert r.plan is not None
+    assert not [v for v in verify(r.plan, FULL, c).violations if v.rule != "nutrition"]
+
+
+def test_optimizer_meals_are_realistic(full_plan_mw):
+    _, r = full_plan_mw
+    for m in r.plan.meals:
+        rice = sum(i.quantity for i in m.items if FULL_BY_ID[i.product_id].category == "instant_rice")
+        assert rice <= 1
+    weak = [m for m in r.plan.meals
+            if sum(FULL_BY_ID[i.product_id].protein_g * i.quantity for i in m.items) < 10]
+    assert len(weak) <= 2
+
+
+def test_prune_keeps_liked_products_and_small_sets():
+    from dormmeal.optimizer import _prune
+    from dormmeal.tools import search_for_constraints
+    cands = search_for_constraints(FULL, Constraints(weekly_budget_krw=80000, equipment=["microwave"]))
+    liked = max(cands, key=lambda p: p.price_krw).product_id
+    pruned = _prune(cands, {liked})
+    assert liked in {p.product_id for p in pruned} and len(pruned) < len(cands)
+    assert _prune(cands[:100], set()) == cands[:100]
+
+
 def test_optimizer_explains_too_few_main_dishes():
     c = Constraints(weekly_budget_krw=75000, equipment=["microwave", "fridge"], allergies=["wheat"], stores=["GS25"])
     r = optimize(CATALOG, c, time_limit_s=1)

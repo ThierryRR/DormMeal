@@ -3,12 +3,15 @@
 Hard constraints: only products returned by `search_for_constraints` (allergens, equipment, diet,
 stores, dislikes), weekly budget with 1+1 / 2+1 promos applied to the weekly quantity, at most
 `max_repeats_per_product` meals per product, 1 to 3 different products per meal, locked meals kept.
-Each meal has 1 to 3 different products, 250-1,000 kcal and at least one "main" product.
-The search is time-limited (default 20 s): the plan returned is the best found, not always the proven
-optimum. A greedy warm start makes sure a budget-feasible plan is found quickly.
+Each meal has 1 to 3 different products, 250-1,000 kcal, at least one "main" product and at most one
+plain rice. The search is time-limited (default 20 s): the plan returned is the best found, not always
+the proven optimum. A greedy warm start makes sure a budget-feasible plan is found quickly. When there
+are more than 150 candidates, only the best-value products of each category are kept, so the model
+stays small enough to converge within the time limit.
 Soft constraints (penalised): daily kcal range, protein minimum and sodium maximum, so that the
-solver still returns the closest plan when the targets cannot all be met within the budget. The
-Verifier then reports any remaining nutrition gap to the user.
+solver still returns the closest plan when the targets cannot all be met within the budget, and
+meals under 10 g of protein (used only when the budget leaves no other choice). The Verifier then
+reports any remaining nutrition gap to the user.
 """
 from dataclasses import dataclass, field
 from typing import Iterable, Optional
@@ -23,6 +26,12 @@ MAX_UNITS_PER_ITEM = 2
 MAX_ITEMS_PER_MEAL = 3
 MIN_MEAL_KCAL = 250
 MAX_MEAL_KCAL = 1000
+MIN_MEAL_PROTEIN_G = 10   # a meal under 10 g of protein (rice alone, rice + candy) is penalised
+W_WEAK_MEAL = 4000        # KRW-equivalent penalty per such meal: used only when the budget needs it
+PLAIN_RICE = "instant_rice"
+PER_CATEGORY = 8          # candidates kept per category and per ranking (see _prune)
+PRUNE_ABOVE = 150         # smaller candidate sets are solved as they are
+SEARCH_WORKERS = 8
 TREAT_CATEGORIES = {"snack", "ice_cream"}
 # a meal contains at least one "main" product (plain rice, drinks, fruit or snacks alone are not a meal)
 MAIN_CATEGORIES = {"triangle_kimbap", "kimbap_roll", "bento", "rice_bowl", "instant_noodle", "sandwich",
@@ -51,7 +60,28 @@ def budget_lower_bound(cands: list[Product], n_meals: int, max_repeats: int) -> 
     return int(sum(units)) if len(units) == n_meals else 10**9
 
 
-def _add_greedy_hint(model, x, y, meals, cands, c: Constraints) -> None:
+def _eff_price(p: Product) -> float:
+    return p.price_krw * {PromoType.ONE_PLUS_ONE: 0.5, PromoType.TWO_PLUS_ONE: 2 / 3}.get(p.promo_type, 1.0)
+
+
+def _prune(cands: list[Product], keep: set[str], per_category: int = PER_CATEGORY) -> list[Product]:
+    """Keep, in each category, the products with the best energy-per-won and the best protein-per-won.
+    With 300+ candidates the model is too large to get close to the best plan in 20 s; dominated
+    products almost never appear in a good plan. Liked, locked and current-plan products are kept."""
+    if len(cands) <= PRUNE_ABOVE:
+        return cands
+    groups: dict[str, list[Product]] = {}
+    for p in cands:
+        groups.setdefault(p.category, []).append(p)
+    kept = {p.product_id for p in cands if p.product_id in keep}
+    for ps in groups.values():
+        by_energy = sorted(ps, key=lambda p: _eff_price(p) / (p.kcal + 8 * p.protein_g + 1))
+        by_protein = sorted(ps, key=lambda p: _eff_price(p) / (p.protein_g + 0.5))
+        kept |= {p.product_id for p in by_energy[:per_category] + by_protein[:per_category]}
+    return [p for p in cands if p.product_id in kept]
+
+
+def _add_greedy_hint(model, x, y, meals, cands, c: Constraints, weak=None) -> None:
     """Warm start: a cheap plan (one main + one protein side per meal, rotating products so that no
     product exceeds the repeat limit). CP-SAT starts from it and improves nutrition and cost.
     It is only a hint: if it breaks a constraint (e.g. budget) the solver simply ignores it."""
@@ -76,6 +106,9 @@ def _add_greedy_hint(model, x, y, meals, cands, c: Constraints) -> None:
         m = pick(mains, i // c.max_repeats_per_product)
         s = pick(sides, i // c.max_repeats_per_product) if sides else None
         chosen[k] = {p.product_id for p in (m, s) if p is not None}
+    by_id = {p.product_id: p for p in cands}
+    for k, var in (weak or {}).items():
+        model.AddHint(var, 1 if sum(by_id[i].protein_g for i in chosen.get(k, set())) < MIN_MEAL_PROTEIN_G else 0)
     for (k, pid), var in x.items():
         on = pid in chosen.get(k, set())
         model.AddHint(var, 1 if on else 0)
@@ -84,7 +117,7 @@ def _add_greedy_hint(model, x, y, meals, cands, c: Constraints) -> None:
 
 def optimize(catalog: Iterable[Product], c: Constraints, locked: Optional[list[Meal]] = None,
              time_limit_s: float = 20.0, enforce_budget: bool = True,
-             previous: Optional[MealPlan] = None) -> OptimizeResult:
+             previous: Optional[MealPlan] = None, w_nutrition: int = W_NUTRITION) -> OptimizeResult:
     """`previous`: the plan before a replanning event; keeping its meals is rewarded (stability)."""
     catalog = list(catalog)
     by_id = {p.product_id: p for p in catalog}
@@ -105,11 +138,15 @@ def optimize(catalog: Iterable[Product], c: Constraints, locked: Optional[list[M
         return OptimizeResult("infeasible", message=(
             f"No plan fits the weekly budget with your constraints: {len(meals)} meals need at least "
             f"{lb:,} KRW with the products you can use."))
+    keep = set(c.liked_product_ids) | {i.product_id for m in locked for i in m.items}
+    if previous is not None:
+        keep |= {i.product_id for m in previous.meals for i in m.items}
+    cands = _prune(cands, keep)
     pids = [p.product_id for p in cands]
     involved = set(pids) | {i.product_id for m in locked for i in m.items}
 
     model = cp_model.CpModel()
-    x, y = {}, {}
+    x, y, weak = {}, {}, {}
     for k in meals:
         for pid in pids:
             x[k, pid] = model.NewIntVar(0, MAX_UNITS_PER_ITEM, f"x_{k}_{pid}")
@@ -122,6 +159,10 @@ def optimize(catalog: Iterable[Product], c: Constraints, locked: Optional[list[M
         model.Add(meal_kcal >= MIN_MEAL_KCAL)
         model.Add(meal_kcal <= MAX_MEAL_KCAL)
         model.Add(sum(y[k, pid] for pid in pids if by_id[pid].category in MAIN_CATEGORIES) >= 1)
+        model.Add(sum(x[k, pid] for pid in pids if by_id[pid].category == PLAIN_RICE) <= 1)
+        weak[k] = model.NewBoolVar(f"weak_{k}")
+        model.Add(sum(int(round(by_id[pid].protein_g * 10)) * x[k, pid] for pid in pids)
+                  + MIN_MEAL_PROTEIN_G * 10 * weak[k] >= MIN_MEAL_PROTEIN_G * 10)
 
     # at most one snack / ice-cream product per day, so sweets are not used as cheap calories
     treats = [pid for pid in pids if by_id[pid].category in TREAT_CATEGORIES]
@@ -205,13 +246,14 @@ def optimize(catalog: Iterable[Product], c: Constraints, locked: Optional[list[M
                 if (k, pid) in y:
                     kept.append(y[k, pid])
                     model.AddHint(x[k, pid], qty)
-    model.Minimize(W_NUTRITION * penalty + cost - LIKE_BONUS * sum(liked) - STABILITY_BONUS * sum(kept))
+    model.Minimize(w_nutrition * penalty + W_WEAK_MEAL * sum(weak.values()) + cost
+                   - LIKE_BONUS * sum(liked) - STABILITY_BONUS * sum(kept))
     if previous is None:
-        _add_greedy_hint(model, x, y, meals, cands, c)
+        _add_greedy_hint(model, x, y, meals, cands, c, weak)
 
     solver = cp_model.CpSolver()
     solver.parameters.max_time_in_seconds = time_limit_s
-    solver.parameters.num_search_workers = 4
+    solver.parameters.num_search_workers = SEARCH_WORKERS
     solver.parameters.random_seed = 7
     status = solver.Solve(model)
     if status not in (cp_model.OPTIMAL, cp_model.FEASIBLE):

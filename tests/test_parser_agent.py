@@ -40,6 +40,22 @@ def test_parse_rules_negated_equipment():
     assert c.equipment == [Equipment.MICROWAVE] and c.allergies == ["nuts"]
 
 
+@pytest.mark.parametrize("text, expected", [
+    ("I have 50,000 won and a microwave. I am lactose intolerant.", ["milk"]),
+    ("Budget 55,000 won, I am allergic to fish and seafood.", ["fish", "shellfish"]),
+    ("I have 60k won, shrimp allergy, I cannot eat sesame.", ["sesame", "shellfish"]),
+])
+def test_parse_rules_more_allergy_phrasings(text, expected):
+    assert sorted(parse_rules(text).constraints.allergies) == expected
+
+
+def test_shellfish_allergy_excludes_shrimp():
+    from dormmeal.tools import search_catalog
+    full = load_catalog_csv(Path(__file__).resolve().parent.parent / "data" / "catalog.csv")
+    safe = search_catalog(full, equipment=["microwave", "kettle", "fridge"], allergies=["shellfish"])
+    assert not [p.name_en for p in safe if "shrimp" in p.name_en.lower() or "crab" in p.name_en.lower()]
+
+
 def test_parse_rules_missing_budget():
     r = parse_rules("plan my meals, I can't eat pork")
     assert r.constraints is None and r.missing == ["weekly budget in KRW"]

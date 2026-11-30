@@ -18,6 +18,8 @@ ALLERGEN_WORDS = {
     "wheat": ["wheat", "gluten"],
     "milk": ["milk", "dairy", "lactose", "cheese"],
     "fish": ["fish", "seafood", "tuna", "salmon", "anchovy", "mackerel"],
+    "shellfish": ["shellfish", "seafood", "shrimp", "prawn", "crab", "crustacean", "crustaceans"],
+    "sesame": ["sesame"],
     "pork": ["pork", "ham", "spam"],
     "beef": ["beef"],
     "chicken": ["chicken"],
@@ -86,7 +88,7 @@ def parse_rules(text: str) -> ParsedRequest:
     for allergen, words in ALLERGEN_WORDS.items():
         for w in words:
             if re.search(rf"{EXCLUDE_CTX}\s+(?:\w+\s+){{0,3}}?{w}\b", t) or \
-                    re.search(rf"\b{w}\s+(?:allergy|allergies|intolerance|free)\b", t) or \
+                    re.search(rf"\b{w}\s+(?:allergy|allergies|intolerance|intolerant|free)\b", t) or \
                     re.search(rf"allerg\w*[^.]*\b{w}\b", t):
                 allergies.append(allergen)
                 break
@@ -120,7 +122,7 @@ def parse_rules(text: str) -> ParsedRequest:
 SYSTEM = """You convert a student's meal-planning request into JSON. Output ONLY a JSON object with keys:
 weekly_budget_krw (integer KRW per week, multiply a daily budget by 7, null if not given),
 diet ("none" | "vegetarian" | "halal_friendly"),
-allergies (list from: egg, soy, wheat, milk, fish, pork, beef, chicken, nuts; include foods the user says they cannot eat),
+allergies (list from: egg, soy, wheat, milk, fish, shellfish, sesame, pork, beef, chicken, nuts; include foods the user says they cannot eat; "seafood" means fish and shellfish),
 equipment (list from: microwave, kettle, fridge; only what the user says they HAVE and can use),
 stores (list from: CU, GS25, Emart24, 7-Eleven; all four if not restricted),
 meals_per_day (1, 2 or 3; default 3)."""
