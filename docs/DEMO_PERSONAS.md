@@ -53,6 +53,24 @@ budget are respected without checking every product. Usefulness (3.25) and "woul
 for the same reason as in my plan review: some meals are strange or repetitive. Joshua, the vegetarian student
 with a nut allergy, gave the lowest scores because his plan has the least variety.
 
+## After the student feedback
+
+The students found some meals strange (plain rice alone, candy with rice). I added two meal rules to the
+optimizer: at most one plain rice per meal, and a penalty for meals under 10 g of protein (soft, so a tight
+budget still gets a plan). Then I generated the plans again for the same five requests. The plans below this
+section are the ones the students rated; they have not yet rated the new ones.
+
+| Student | Weak meals before -> after | Plain rice alone before -> after | Days below a target before -> after | Cost before -> after |
+|---|---|---|---|---|
+| Thierry Rosano | 5 -> 0 | 2 -> 0 | 3 -> 2 | 69,400 -> 68,900 KRW |
+| Josselin Tual | 2 -> 0 | 0 -> 0 | 0 -> 0 | 44,600 -> 41,400 KRW |
+| Joshua Hoorpah | 4 -> 2 | 5 -> 2 | 4 -> 3 | 64,900 -> 65,000 KRW |
+| Matheo Suhr | 0 -> 0 | 0 -> 0 | 0 -> 0 | 43,700 -> 44,300 KRW |
+| Timur Hasanov | 6 -> 1 | 3 -> 0 | 0 -> 2 | 80,110 -> 73,920 KRW |
+| **Total** | **17 -> 3** | **10 -> 2** | **7 -> 7** | |
+
+A weak meal is a meal with less than 10 g of protein. Hard constraints are respected in every plan.
+
 ## Plan review
 
 This is my own analysis of the five plans, based on the plan data. It is not the students' feedback (table above).

@@ -1,6 +1,9 @@
 # DormMeal: final report
 
 *Author: Rosano Thierry. Repository state of 2026-11-21.*
+
+> **Older draft.** The submitted report is `docs/DormMeal_Final_Report.pdf` (and `.docx`), which has the
+> 30-scenario benchmark with four planners, the Relaxer and the optimizer fix of 2026-11-30.
 *Live app: https://dormmeal.streamlit.app. Code: https://github.com/ThierryRR/DormMeal*
 
 ## 1. Problem
@@ -53,9 +56,10 @@ equipment, diet, store, budget, variety or structure violation (nutrition gaps a
 | DormMeal | 16.7% (2/12) | 66.7% (8/12) | 66.7% (8/12; 4 refused with explanation) | 17.8 s | nutrition gaps at low budgets |
 | LLM-only (Gemini `gemini-3.1-flash-lite`) | 0% (0/12) | 0% (0/12) | 100% (12/12) | 3.1 s | equipment: 62, nutrition: 133, variety: 13, budget: 10, allergen: 7, store: 5 |
 
-**Notes on DormMeal results.** The 4 refused plans (hard_ok = False) are correct: 3 arise from no-equipment
-scenarios with ≤ 45 k KRW (too few eligible products for 21 meals) and 1 from a wheat-allergy/GS25-only
-scenario with no main dishes. DormMeal explains each refusal instead of returning an unsafe plan. Nutrition
+**Notes on DormMeal results.** Of the 4 scenarios without a plan, only scenario 7 (no equipment, soy and fish
+allergy) is proven impossible and explained to the user. In scenarios 2, 6 and 9 the solver found no plan
+within the time limit and could not prove that none exists, so the user only sees "No plan was found within
+the time limit". DormMeal never returns an unsafe plan, but these 3 cases are a weakness. Nutrition
 violations occur because protein-rich foods are mostly in the estimated-nutrition tier (not sourced), and
 the catalog has very few eggs or chicken-breast products. The benchmark was run on 2026-11-16, before the
 allergen inference, when the 150 sourced products were still excluded for allergic users.

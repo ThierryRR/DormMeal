@@ -1,5 +1,21 @@
 # Changelog
 
+## [1.4.0] - 2026-11-30
+### Added
+- Relaxer (`dormmeal/relaxer.py`, requirement F9): when no plan exists, the agent lists the smallest changes
+  that make one possible (minimum budget, budget for a healthy week, more repeats, one more equipment, all
+  stores, fewer meals). Allergies and diet are never relaxed.
+- Benchmark with four planners on 30 scenarios: LLM-only, LLM + catalog retrieval, LLM + retrieval + Verifier
+  loop (ablation without the solver), DormMeal.
+- Parser: "lactose intolerant", shellfish (shrimp, crab, seafood) and sesame allergies.
+- Tests for the Relaxer, meal realism, candidate pruning, new allergy phrasings and shellfish.
+### Changed
+- Optimizer: candidate pruning above 150 products (the 390-product catalog often gave no plan within 20 s),
+  at most one plain rice per meal, soft penalty for meals under 10 g of protein, 8 search workers.
+- Catalog: shrimp and crab products tagged `shellfish`.
+### Fixed
+- Allergen column broken by the inference script (comma vs semicolon), restored with data tests.
+
 ## [1.3.0] - 2026-11-16
 ### Added
 - FatSecret Korea brand records (`data/sources/fatsecret_matches.json`): real kcal, protein, carbs and fat for 86

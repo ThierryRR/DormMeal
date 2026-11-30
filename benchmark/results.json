@@ -1,44 +1,199 @@
 {
   "summary": {
-    "dormmeal": {
-      "n": 12,
-      "valid_pct": 16.7,
-      "hard_constraints_ok_pct": 66.7,
-      "parsed_pct": 66.7,
-      "avg_seconds": 17.8,
-      "violations_total": {
-        "nutrition": 59,
-        "no_plan": 4
-      }
-    },
     "llm_only": {
-      "n": 12,
+      "n": 30,
       "valid_pct": 0.0,
       "hard_constraints_ok_pct": 0.0,
       "parsed_pct": 100.0,
-      "avg_seconds": 3.1,
+      "avg_seconds": 5.1,
       "violations_total": {
-        "equipment": 62,
-        "variety": 13,
-        "budget": 10,
-        "nutrition": 133,
-        "store": 5,
-        "allergen": 7
+        "equipment": 104,
+        "allergen": 8,
+        "budget": 24,
+        "nutrition": 334,
+        "store": 10,
+        "variety": 32
+      }
+    },
+    "llm_retrieval": {
+      "n": 30,
+      "valid_pct": 0.0,
+      "hard_constraints_ok_pct": 0.0,
+      "parsed_pct": 100.0,
+      "avg_seconds": 5.4,
+      "violations_total": {
+        "unknown_product": 10,
+        "budget": 25,
+        "nutrition": 263,
+        "equipment": 3,
+        "variety": 21,
+        "allergen": 3
+      }
+    },
+    "llm_retrieval_verifier": {
+      "n": 30,
+      "valid_pct": 0.0,
+      "hard_constraints_ok_pct": 3.3,
+      "parsed_pct": 100.0,
+      "avg_seconds": 11.9,
+      "violations_total": {
+        "nutrition": 293,
+        "variety": 22,
+        "budget": 26,
+        "unknown_product": 2
+      }
+    },
+    "dormmeal": {
+      "n": 30,
+      "valid_pct": 33.3,
+      "hard_constraints_ok_pct": 86.7,
+      "parsed_pct": 86.7,
+      "avg_seconds": 18.4,
+      "violations_total": {
+        "nutrition": 182,
+        "no_plan": 4
       }
     },
     "llm_model": "gemini-3.1-flash-lite",
-    "time_limit_s": 15.0,
-    "catalog": "catalog.csv"
+    "time_limit_s": 20.0,
+    "catalog": "catalog.csv",
+    "n": 30
   },
   "rows": [
     {
       "scenario": 1,
       "constraints": {
-        "weekly_budget_krw": 45000,
+        "weekly_budget_krw": 90000,
+        "diet": "none",
+        "allergies": [
+          "milk"
+        ],
+        "equipment": [],
+        "stores": [
+          "CU",
+          "GS25",
+          "Emart24"
+        ],
+        "meals_per_day": 2
+      },
+      "dormmeal": {
+        "valid": true,
+        "parsed": true,
+        "violations": {},
+        "cost": 67000,
+        "hard_ok": true,
+        "seconds": 20.2,
+        "status": "feasible"
+      },
+      "llm_only": {
+        "valid": false,
+        "parsed": true,
+        "violations": {
+          "equipment": 10,
+          "allergen": 2,
+          "budget": 1,
+          "nutrition": 7
+        },
+        "cost": 118200,
+        "hard_ok": false,
+        "seconds": 4.5,
+        "attempts": 1
+      },
+      "llm_retrieval": {
+        "valid": false,
+        "parsed": true,
+        "violations": {
+          "unknown_product": 3
+        },
+        "cost": null,
+        "hard_ok": false,
+        "seconds": 3.1,
+        "attempts": 1
+      },
+      "llm_retrieval_verifier": {
+        "valid": false,
+        "parsed": true,
+        "violations": {
+          "nutrition": 18
+        },
+        "cost": 55600,
+        "hard_ok": true,
+        "seconds": 7.8,
+        "attempts": 3
+      }
+    },
+    {
+      "scenario": 2,
+      "constraints": {
+        "weekly_budget_krw": 90000,
+        "diet": "vegetarian",
+        "allergies": [],
+        "equipment": [
+          "microwave",
+          "kettle",
+          "fridge"
+        ],
+        "stores": [
+          "CU",
+          "GS25",
+          "Emart24"
+        ],
+        "meals_per_day": 2
+      },
+      "dormmeal": {
+        "valid": true,
+        "parsed": true,
+        "violations": {},
+        "cost": 42700,
+        "hard_ok": true,
+        "seconds": 20.2,
+        "status": "feasible"
+      },
+      "llm_only": {
+        "valid": false,
+        "parsed": true,
+        "violations": {
+          "store": 1,
+          "nutrition": 6
+        },
+        "cost": 84200,
+        "hard_ok": false,
+        "seconds": 2.7,
+        "attempts": 1
+      },
+      "llm_retrieval": {
+        "valid": false,
+        "parsed": true,
+        "violations": {
+          "budget": 1,
+          "nutrition": 10
+        },
+        "cost": 120800,
+        "hard_ok": false,
+        "seconds": 8.1,
+        "attempts": 1
+      },
+      "llm_retrieval_verifier": {
+        "valid": false,
+        "parsed": true,
+        "violations": {
+          "variety": 1,
+          "budget": 1
+        },
+        "cost": 91000,
+        "hard_ok": false,
+        "seconds": 12.7,
+        "attempts": 3
+      }
+    },
+    {
+      "scenario": 3,
+      "constraints": {
+        "weekly_budget_krw": 35000,
         "diet": "none",
         "allergies": [],
         "equipment": [
-          "kettle"
+          "microwave"
         ],
         "stores": [
           "CU",
@@ -51,33 +206,61 @@
         "valid": false,
         "parsed": true,
         "violations": {
-          "nutrition": 8
+          "nutrition": 5
         },
-        "cost": 44000,
+        "cost": 34800,
         "hard_ok": true,
-        "seconds": 15.2,
+        "seconds": 20.3,
         "status": "feasible"
       },
       "llm_only": {
         "valid": false,
         "parsed": true,
         "violations": {
-          "equipment": 4,
-          "variety": 1,
           "budget": 1,
           "nutrition": 13
         },
-        "cost": 115300,
+        "cost": 66800,
         "hard_ok": false,
-        "seconds": 4.1
+        "seconds": 2.0,
+        "attempts": 1
+      },
+      "llm_retrieval": {
+        "valid": false,
+        "parsed": true,
+        "violations": {
+          "equipment": 2,
+          "variety": 2,
+          "budget": 1,
+          "nutrition": 10
+        },
+        "cost": 66200,
+        "hard_ok": false,
+        "seconds": 3.1,
+        "attempts": 1
+      },
+      "llm_retrieval_verifier": {
+        "valid": false,
+        "parsed": true,
+        "violations": {
+          "budget": 1,
+          "nutrition": 17
+        },
+        "cost": 39500,
+        "hard_ok": false,
+        "seconds": 11.9,
+        "attempts": 3
       }
     },
     {
-      "scenario": 2,
+      "scenario": 4,
       "constraints": {
-        "weekly_budget_krw": 45000,
-        "diet": "vegetarian",
-        "allergies": [],
+        "weekly_budget_krw": 90000,
+        "diet": "none",
+        "allergies": [
+          "milk",
+          "chicken"
+        ],
         "equipment": [
           "microwave",
           "kettle",
@@ -91,6 +274,136 @@
         "meals_per_day": 3
       },
       "dormmeal": {
+        "valid": true,
+        "parsed": true,
+        "violations": {},
+        "cost": 59460,
+        "hard_ok": true,
+        "seconds": 20.3,
+        "status": "feasible"
+      },
+      "llm_only": {
+        "valid": false,
+        "parsed": true,
+        "violations": {
+          "variety": 5,
+          "nutrition": 14
+        },
+        "cost": 74900,
+        "hard_ok": false,
+        "seconds": 3.4,
+        "attempts": 1
+      },
+      "llm_retrieval": {
+        "valid": false,
+        "parsed": true,
+        "violations": {
+          "allergen": 1,
+          "budget": 1,
+          "nutrition": 13
+        },
+        "cost": 138600,
+        "hard_ok": false,
+        "seconds": 3.8,
+        "attempts": 1
+      },
+      "llm_retrieval_verifier": {
+        "valid": false,
+        "parsed": true,
+        "violations": {
+          "budget": 1,
+          "nutrition": 11
+        },
+        "cost": 155000,
+        "hard_ok": false,
+        "seconds": 12.3,
+        "attempts": 3
+      }
+    },
+    {
+      "scenario": 5,
+      "constraints": {
+        "weekly_budget_krw": 45000,
+        "diet": "none",
+        "allergies": [
+          "fish"
+        ],
+        "equipment": [
+          "microwave",
+          "fridge"
+        ],
+        "stores": [
+          "CU",
+          "GS25",
+          "Emart24"
+        ],
+        "meals_per_day": 3
+      },
+      "dormmeal": {
+        "valid": false,
+        "parsed": true,
+        "violations": {
+          "nutrition": 11
+        },
+        "cost": 44600,
+        "hard_ok": true,
+        "seconds": 20.4,
+        "status": "feasible"
+      },
+      "llm_only": {
+        "valid": false,
+        "parsed": true,
+        "violations": {
+          "budget": 1,
+          "nutrition": 14
+        },
+        "cost": 116300,
+        "hard_ok": false,
+        "seconds": 34.0,
+        "attempts": 1
+      },
+      "llm_retrieval": {
+        "valid": false,
+        "parsed": true,
+        "violations": {
+          "variety": 1,
+          "budget": 1,
+          "nutrition": 16
+        },
+        "cost": 107200,
+        "hard_ok": false,
+        "seconds": 3.5,
+        "attempts": 1
+      },
+      "llm_retrieval_verifier": {
+        "valid": false,
+        "parsed": true,
+        "violations": {
+          "budget": 1,
+          "nutrition": 4
+        },
+        "cost": 114900,
+        "hard_ok": false,
+        "seconds": 10.3,
+        "attempts": 3
+      }
+    },
+    {
+      "scenario": 6,
+      "constraints": {
+        "weekly_budget_krw": 55000,
+        "diet": "none",
+        "allergies": [
+          "soy",
+          "pork"
+        ],
+        "equipment": [],
+        "stores": [
+          "GS25"
+        ],
+        "meals_per_day": 2
+      },
+      "dormmeal": {
         "valid": false,
         "parsed": false,
         "violations": {
@@ -98,30 +411,195 @@
         },
         "cost": null,
         "hard_ok": false,
-        "seconds": 30.4,
-        "status": "timeout"
+        "seconds": 0.0,
+        "status": "infeasible"
       },
       "llm_only": {
         "valid": false,
         "parsed": true,
         "violations": {
-          "store": 2,
+          "equipment": 7,
+          "allergen": 2,
           "budget": 1,
-          "nutrition": 5
+          "nutrition": 10
         },
-        "cost": 120500,
+        "cost": 92600,
         "hard_ok": false,
-        "seconds": 4.7
+        "seconds": 5.1,
+        "attempts": 1
+      },
+      "llm_retrieval": {
+        "valid": false,
+        "parsed": true,
+        "violations": {
+          "variety": 1,
+          "budget": 1,
+          "nutrition": 4
+        },
+        "cost": 138400,
+        "hard_ok": false,
+        "seconds": 3.4,
+        "attempts": 1
+      },
+      "llm_retrieval_verifier": {
+        "valid": false,
+        "parsed": true,
+        "violations": {
+          "variety": 1,
+          "budget": 1,
+          "nutrition": 3
+        },
+        "cost": 103300,
+        "hard_ok": false,
+        "seconds": 13.8,
+        "attempts": 3
       }
     },
     {
-      "scenario": 3,
+      "scenario": 7,
       "constraints": {
-        "weekly_budget_krw": 45000,
+        "weekly_budget_krw": 35000,
+        "diet": "vegetarian",
+        "allergies": [],
+        "equipment": [
+          "microwave",
+          "fridge"
+        ],
+        "stores": [
+          "CU",
+          "GS25",
+          "Emart24"
+        ],
+        "meals_per_day": 3
+      },
+      "dormmeal": {
+        "valid": false,
+        "parsed": true,
+        "violations": {
+          "nutrition": 14
+        },
+        "cost": 35000,
+        "hard_ok": true,
+        "seconds": 20.2,
+        "status": "feasible"
+      },
+      "llm_only": {
+        "valid": false,
+        "parsed": true,
+        "violations": {
+          "equipment": 1,
+          "store": 3,
+          "variety": 3,
+          "budget": 1,
+          "nutrition": 2
+        },
+        "cost": 119400,
+        "hard_ok": false,
+        "seconds": 3.0,
+        "attempts": 1
+      },
+      "llm_retrieval": {
+        "valid": false,
+        "parsed": true,
+        "violations": {
+          "budget": 1,
+          "nutrition": 11
+        },
+        "cost": 104000,
+        "hard_ok": false,
+        "seconds": 4.5,
+        "attempts": 1
+      },
+      "llm_retrieval_verifier": {
+        "valid": false,
+        "parsed": true,
+        "violations": {
+          "budget": 1,
+          "nutrition": 8
+        },
+        "cost": 112100,
+        "hard_ok": false,
+        "seconds": 63.1,
+        "attempts": 3
+      }
+    },
+    {
+      "scenario": 8,
+      "constraints": {
+        "weekly_budget_krw": 75000,
+        "diet": "none",
+        "allergies": [
+          "milk"
+        ],
+        "equipment": [
+          "microwave",
+          "kettle",
+          "fridge"
+        ],
+        "stores": [
+          "CU",
+          "GS25",
+          "Emart24"
+        ],
+        "meals_per_day": 3
+      },
+      "dormmeal": {
+        "valid": true,
+        "parsed": true,
+        "violations": {},
+        "cost": 60820,
+        "hard_ok": true,
+        "seconds": 20.5,
+        "status": "feasible"
+      },
+      "llm_only": {
+        "valid": false,
+        "parsed": true,
+        "violations": {
+          "allergen": 1,
+          "variety": 1,
+          "budget": 1,
+          "nutrition": 18
+        },
+        "cost": 108800,
+        "hard_ok": false,
+        "seconds": 2.9,
+        "attempts": 1
+      },
+      "llm_retrieval": {
+        "valid": false,
+        "parsed": true,
+        "violations": {
+          "variety": 1,
+          "budget": 1,
+          "nutrition": 7
+        },
+        "cost": 129500,
+        "hard_ok": false,
+        "seconds": 4.3,
+        "attempts": 1
+      },
+      "llm_retrieval_verifier": {
+        "valid": false,
+        "parsed": true,
+        "violations": {
+          "budget": 1,
+          "nutrition": 14
+        },
+        "cost": 88800,
+        "hard_ok": false,
+        "seconds": 13.1,
+        "attempts": 3
+      }
+    },
+    {
+      "scenario": 9,
+      "constraints": {
+        "weekly_budget_krw": 90000,
         "diet": "none",
         "allergies": [],
         "equipment": [
-          "microwave"
+          "kettle"
         ],
         "stores": [
           "CU",
@@ -134,74 +612,125 @@
         "valid": true,
         "parsed": true,
         "violations": {},
-        "cost": 45000,
+        "cost": 50500,
         "hard_ok": true,
-        "seconds": 15.3,
+        "seconds": 20.2,
         "status": "feasible"
       },
       "llm_only": {
         "valid": false,
         "parsed": true,
         "violations": {
-          "equipment": 6,
+          "equipment": 2,
+          "store": 2,
           "budget": 1,
-          "nutrition": 10
+          "nutrition": 11
         },
-        "cost": 106600,
+        "cost": 92300,
         "hard_ok": false,
-        "seconds": 2.9
+        "seconds": 3.5,
+        "attempts": 1
+      },
+      "llm_retrieval": {
+        "valid": false,
+        "parsed": true,
+        "violations": {
+          "budget": 1,
+          "nutrition": 14
+        },
+        "cost": 129620,
+        "hard_ok": false,
+        "seconds": 3.3,
+        "attempts": 1
+      },
+      "llm_retrieval_verifier": {
+        "valid": false,
+        "parsed": true,
+        "violations": {
+          "variety": 2,
+          "budget": 1,
+          "nutrition": 14
+        },
+        "cost": 96600,
+        "hard_ok": false,
+        "seconds": 7.1,
+        "attempts": 3
       }
     },
     {
-      "scenario": 4,
+      "scenario": 10,
       "constraints": {
-        "weekly_budget_krw": 90000,
+        "weekly_budget_krw": 65000,
         "diet": "none",
         "allergies": [
-          "fish",
-          "egg"
+          "wheat"
         ],
         "equipment": [
-          "microwave"
+          "microwave",
+          "fridge"
         ],
         "stores": [
-          "CU",
-          "Emart24"
+          "GS25"
         ],
         "meals_per_day": 3
       },
       "dormmeal": {
-        "valid": true,
+        "valid": false,
         "parsed": true,
-        "violations": {},
-        "cost": 75200,
+        "violations": {
+          "nutrition": 14
+        },
+        "cost": 65000,
         "hard_ok": true,
-        "seconds": 15.2,
+        "seconds": 20.2,
         "status": "feasible"
       },
       "llm_only": {
         "valid": false,
         "parsed": true,
         "violations": {
-          "allergen": 2,
-          "equipment": 3,
+          "budget": 1,
+          "nutrition": 7
+        },
+        "cost": 124400,
+        "hard_ok": false,
+        "seconds": 4.3,
+        "attempts": 1
+      },
+      "llm_retrieval": {
+        "valid": false,
+        "parsed": true,
+        "violations": {
           "variety": 3,
           "budget": 1,
           "nutrition": 7
         },
-        "cost": 105600,
+        "cost": 137500,
         "hard_ok": false,
-        "seconds": 2.7
+        "seconds": 3.3,
+        "attempts": 1
+      },
+      "llm_retrieval_verifier": {
+        "valid": false,
+        "parsed": true,
+        "violations": {
+          "budget": 1,
+          "nutrition": 7
+        },
+        "cost": 135800,
+        "hard_ok": false,
+        "seconds": 10.1,
+        "attempts": 3
       }
     },
     {
-      "scenario": 5,
+      "scenario": 11,
       "constraints": {
-        "weekly_budget_krw": 65000,
+        "weekly_budget_krw": 45000,
         "diet": "none",
         "allergies": [],
         "equipment": [
-          "microwave"
+          "kettle"
         ],
         "stores": [
           "CU",
@@ -214,39 +743,195 @@
         "valid": false,
         "parsed": true,
         "violations": {
-          "nutrition": 6
+          "nutrition": 14
         },
-        "cost": 64700,
+        "cost": 45000,
         "hard_ok": true,
-        "seconds": 15.6,
+        "seconds": 20.2,
         "status": "feasible"
       },
       "llm_only": {
         "valid": false,
         "parsed": true,
         "violations": {
-          "equipment": 6,
-          "variety": 4,
+          "equipment": 4,
+          "store": 1,
+          "variety": 1,
           "budget": 1,
-          "nutrition": 9
+          "nutrition": 18
         },
-        "cost": 127400,
+        "cost": 73300,
         "hard_ok": false,
-        "seconds": 3.2
+        "seconds": 32.6,
+        "attempts": 1
+      },
+      "llm_retrieval": {
+        "valid": false,
+        "parsed": true,
+        "violations": {
+          "variety": 2,
+          "budget": 1,
+          "nutrition": 14
+        },
+        "cost": 102200,
+        "hard_ok": false,
+        "seconds": 2.9,
+        "attempts": 1
+      },
+      "llm_retrieval_verifier": {
+        "valid": false,
+        "parsed": true,
+        "violations": {
+          "unknown_product": 1
+        },
+        "cost": null,
+        "hard_ok": false,
+        "seconds": 10.1,
+        "attempts": 3
       }
     },
     {
-      "scenario": 6,
+      "scenario": 12,
       "constraints": {
         "weekly_budget_krw": 45000,
         "diet": "none",
         "allergies": [
-          "pork"
+          "nuts"
+        ],
+        "equipment": [
+          "microwave",
+          "fridge"
+        ],
+        "stores": [
+          "GS25"
+        ],
+        "meals_per_day": 3
+      },
+      "dormmeal": {
+        "valid": false,
+        "parsed": true,
+        "violations": {
+          "nutrition": 15
+        },
+        "cost": 45000,
+        "hard_ok": true,
+        "seconds": 20.3,
+        "status": "feasible"
+      },
+      "llm_only": {
+        "valid": false,
+        "parsed": true,
+        "violations": {
+          "budget": 1,
+          "nutrition": 8
+        },
+        "cost": 144400,
+        "hard_ok": false,
+        "seconds": 4.6,
+        "attempts": 1
+      },
+      "llm_retrieval": {
+        "valid": false,
+        "parsed": true,
+        "violations": {
+          "variety": 3,
+          "budget": 1,
+          "nutrition": 10
+        },
+        "cost": 127400,
+        "hard_ok": false,
+        "seconds": 3.5,
+        "attempts": 1
+      },
+      "llm_retrieval_verifier": {
+        "valid": false,
+        "parsed": true,
+        "violations": {
+          "budget": 1,
+          "nutrition": 10
+        },
+        "cost": 90700,
+        "hard_ok": false,
+        "seconds": 10.0,
+        "attempts": 3
+      }
+    },
+    {
+      "scenario": 13,
+      "constraints": {
+        "weekly_budget_krw": 35000,
+        "diet": "none",
+        "allergies": [
+          "beef"
         ],
         "equipment": [],
         "stores": [
           "CU",
           "GS25",
+          "Emart24"
+        ],
+        "meals_per_day": 2
+      },
+      "dormmeal": {
+        "valid": false,
+        "parsed": true,
+        "violations": {
+          "nutrition": 12
+        },
+        "cost": 34800,
+        "hard_ok": true,
+        "seconds": 20.2,
+        "status": "feasible"
+      },
+      "llm_only": {
+        "valid": false,
+        "parsed": true,
+        "violations": {
+          "equipment": 7,
+          "budget": 1,
+          "nutrition": 11
+        },
+        "cost": 87200,
+        "hard_ok": false,
+        "seconds": 2.6,
+        "attempts": 1
+      },
+      "llm_retrieval": {
+        "valid": false,
+        "parsed": true,
+        "violations": {
+          "unknown_product": 2
+        },
+        "cost": null,
+        "hard_ok": false,
+        "seconds": 63.1,
+        "attempts": 1
+      },
+      "llm_retrieval_verifier": {
+        "valid": false,
+        "parsed": true,
+        "violations": {
+          "variety": 3,
+          "budget": 1,
+          "nutrition": 14
+        },
+        "cost": 40500,
+        "hard_ok": false,
+        "seconds": 7.5,
+        "attempts": 3
+      }
+    },
+    {
+      "scenario": 14,
+      "constraints": {
+        "weekly_budget_krw": 45000,
+        "diet": "vegetarian",
+        "allergies": [],
+        "equipment": [
+          "kettle"
+        ],
+        "stores": [
+          "CU",
           "Emart24"
         ],
         "meals_per_day": 3
@@ -259,35 +944,323 @@
         },
         "cost": null,
         "hard_ok": false,
-        "seconds": 30.3,
-        "status": "timeout"
+        "seconds": 25.6,
+        "status": "infeasible"
       },
       "llm_only": {
         "valid": false,
         "parsed": true,
         "violations": {
-          "equipment": 12,
+          "equipment": 8,
+          "variety": 1,
           "budget": 1,
-          "nutrition": 8
+          "nutrition": 16
         },
-        "cost": 103100,
+        "cost": 84500,
         "hard_ok": false,
-        "seconds": 3.5
+        "seconds": 3.0,
+        "attempts": 1
+      },
+      "llm_retrieval": {
+        "valid": false,
+        "parsed": true,
+        "violations": {
+          "budget": 1,
+          "nutrition": 11
+        },
+        "cost": 82400,
+        "hard_ok": false,
+        "seconds": 3.4,
+        "attempts": 1
+      },
+      "llm_retrieval_verifier": {
+        "valid": false,
+        "parsed": true,
+        "violations": {
+          "budget": 1,
+          "nutrition": 11
+        },
+        "cost": 76800,
+        "hard_ok": false,
+        "seconds": 9.3,
+        "attempts": 3
       }
     },
     {
-      "scenario": 7,
+      "scenario": 15,
+      "constraints": {
+        "weekly_budget_krw": 90000,
+        "diet": "none",
+        "allergies": [
+          "wheat"
+        ],
+        "equipment": [
+          "microwave"
+        ],
+        "stores": [
+          "GS25"
+        ],
+        "meals_per_day": 3
+      },
+      "dormmeal": {
+        "valid": false,
+        "parsed": true,
+        "violations": {
+          "nutrition": 14
+        },
+        "cost": 90000,
+        "hard_ok": true,
+        "seconds": 20.2,
+        "status": "feasible"
+      },
+      "llm_only": {
+        "valid": false,
+        "parsed": true,
+        "violations": {
+          "equipment": 9,
+          "budget": 1,
+          "nutrition": 11
+        },
+        "cost": 153000,
+        "hard_ok": false,
+        "seconds": 2.7,
+        "attempts": 1
+      },
+      "llm_retrieval": {
+        "valid": false,
+        "parsed": true,
+        "violations": {
+          "budget": 1,
+          "nutrition": 9
+        },
+        "cost": 124200,
+        "hard_ok": false,
+        "seconds": 3.3,
+        "attempts": 1
+      },
+      "llm_retrieval_verifier": {
+        "valid": false,
+        "parsed": true,
+        "violations": {
+          "variety": 1,
+          "budget": 1,
+          "nutrition": 6
+        },
+        "cost": 146000,
+        "hard_ok": false,
+        "seconds": 10.6,
+        "attempts": 3
+      }
+    },
+    {
+      "scenario": 16,
+      "constraints": {
+        "weekly_budget_krw": 90000,
+        "diet": "none",
+        "allergies": [
+          "pork",
+          "milk"
+        ],
+        "equipment": [
+          "microwave",
+          "fridge"
+        ],
+        "stores": [
+          "CU",
+          "Emart24"
+        ],
+        "meals_per_day": 3
+      },
+      "dormmeal": {
+        "valid": true,
+        "parsed": true,
+        "violations": {},
+        "cost": 70800,
+        "hard_ok": true,
+        "seconds": 20.3,
+        "status": "feasible"
+      },
+      "llm_only": {
+        "valid": false,
+        "parsed": true,
+        "violations": {
+          "variety": 2,
+          "budget": 1,
+          "nutrition": 13
+        },
+        "cost": 116300,
+        "hard_ok": false,
+        "seconds": 2.9,
+        "attempts": 1
+      },
+      "llm_retrieval": {
+        "valid": false,
+        "parsed": true,
+        "violations": {
+          "budget": 1,
+          "nutrition": 8
+        },
+        "cost": 105100,
+        "hard_ok": false,
+        "seconds": 2.8,
+        "attempts": 1
+      },
+      "llm_retrieval_verifier": {
+        "valid": false,
+        "parsed": true,
+        "violations": {
+          "budget": 1,
+          "nutrition": 14
+        },
+        "cost": 92200,
+        "hard_ok": false,
+        "seconds": 9.4,
+        "attempts": 3
+      }
+    },
+    {
+      "scenario": 17,
+      "constraints": {
+        "weekly_budget_krw": 35000,
+        "diet": "none",
+        "allergies": [],
+        "equipment": [],
+        "stores": [
+          "CU",
+          "Emart24"
+        ],
+        "meals_per_day": 2
+      },
+      "dormmeal": {
+        "valid": false,
+        "parsed": true,
+        "violations": {
+          "nutrition": 12
+        },
+        "cost": 35000,
+        "hard_ok": true,
+        "seconds": 20.2,
+        "status": "feasible"
+      },
+      "llm_only": {
+        "valid": false,
+        "parsed": true,
+        "violations": {
+          "equipment": 7,
+          "budget": 1,
+          "nutrition": 9
+        },
+        "cost": 72400,
+        "hard_ok": false,
+        "seconds": 2.0,
+        "attempts": 1
+      },
+      "llm_retrieval": {
+        "valid": false,
+        "parsed": true,
+        "violations": {
+          "variety": 2,
+          "budget": 1,
+          "nutrition": 11
+        },
+        "cost": 76000,
+        "hard_ok": false,
+        "seconds": 2.7,
+        "attempts": 1
+      },
+      "llm_retrieval_verifier": {
+        "valid": false,
+        "parsed": true,
+        "violations": {
+          "budget": 1,
+          "nutrition": 10
+        },
+        "cost": 83600,
+        "hard_ok": false,
+        "seconds": 7.5,
+        "attempts": 3
+      }
+    },
+    {
+      "scenario": 18,
       "constraints": {
         "weekly_budget_krw": 75000,
         "diet": "none",
         "allergies": [
-          "soy",
+          "chicken",
           "fish"
         ],
-        "equipment": [],
+        "equipment": [
+          "microwave",
+          "fridge"
+        ],
         "stores": [
           "CU",
           "GS25",
+          "Emart24"
+        ],
+        "meals_per_day": 2
+      },
+      "dormmeal": {
+        "valid": true,
+        "parsed": true,
+        "violations": {},
+        "cost": 36800,
+        "hard_ok": true,
+        "seconds": 20.3,
+        "status": "feasible"
+      },
+      "llm_only": {
+        "valid": false,
+        "parsed": true,
+        "violations": {
+          "store": 2,
+          "variety": 2
+        },
+        "cost": 74800,
+        "hard_ok": false,
+        "seconds": 3.0,
+        "attempts": 1
+      },
+      "llm_retrieval": {
+        "valid": false,
+        "parsed": true,
+        "violations": {
+          "allergen": 1,
+          "budget": 1,
+          "nutrition": 14
+        },
+        "cost": 85500,
+        "hard_ok": false,
+        "seconds": 2.7,
+        "attempts": 1
+      },
+      "llm_retrieval_verifier": {
+        "valid": false,
+        "parsed": true,
+        "violations": {
+          "budget": 1,
+          "nutrition": 14
+        },
+        "cost": 101500,
+        "hard_ok": false,
+        "seconds": 9.0,
+        "attempts": 3
+      }
+    },
+    {
+      "scenario": 19,
+      "constraints": {
+        "weekly_budget_krw": 90000,
+        "diet": "none",
+        "allergies": [
+          "soy"
+        ],
+        "equipment": [
+          "kettle"
+        ],
+        "stores": [
+          "CU",
           "Emart24"
         ],
         "meals_per_day": 3
@@ -307,25 +1280,510 @@
         "valid": false,
         "parsed": true,
         "violations": {
-          "equipment": 10,
+          "allergen": 3,
+          "equipment": 3,
           "variety": 1,
+          "nutrition": 14
+        },
+        "cost": 68700,
+        "hard_ok": false,
+        "seconds": 2.7,
+        "attempts": 1
+      },
+      "llm_retrieval": {
+        "valid": false,
+        "parsed": true,
+        "violations": {
+          "budget": 1,
+          "nutrition": 14
+        },
+        "cost": 193100,
+        "hard_ok": false,
+        "seconds": 2.6,
+        "attempts": 1
+      },
+      "llm_retrieval_verifier": {
+        "valid": false,
+        "parsed": true,
+        "violations": {
+          "budget": 1,
           "nutrition": 11
         },
-        "cost": 71400,
+        "cost": 212000,
         "hard_ok": false,
-        "seconds": 3.3
+        "seconds": 8.6,
+        "attempts": 3
       }
     },
     {
-      "scenario": 8,
+      "scenario": 20,
       "constraints": {
         "weekly_budget_krw": 45000,
         "diet": "none",
         "allergies": [
-          "soy"
+          "nuts"
+        ],
+        "equipment": [],
+        "stores": [
+          "CU",
+          "GS25",
+          "Emart24"
+        ],
+        "meals_per_day": 3
+      },
+      "dormmeal": {
+        "valid": false,
+        "parsed": true,
+        "violations": {
+          "nutrition": 15
+        },
+        "cost": 45000,
+        "hard_ok": true,
+        "seconds": 20.3,
+        "status": "feasible"
+      },
+      "llm_only": {
+        "valid": false,
+        "parsed": true,
+        "violations": {
+          "equipment": 12,
+          "budget": 1,
+          "nutrition": 14
+        },
+        "cost": 107100,
+        "hard_ok": false,
+        "seconds": 2.8,
+        "attempts": 1
+      },
+      "llm_retrieval": {
+        "valid": false,
+        "parsed": true,
+        "violations": {
+          "variety": 1,
+          "budget": 1,
+          "nutrition": 13
+        },
+        "cost": 121500,
+        "hard_ok": false,
+        "seconds": 3.2,
+        "attempts": 1
+      },
+      "llm_retrieval_verifier": {
+        "valid": false,
+        "parsed": true,
+        "violations": {
+          "budget": 1,
+          "nutrition": 7
+        },
+        "cost": 146800,
+        "hard_ok": false,
+        "seconds": 8.8,
+        "attempts": 3
+      }
+    },
+    {
+      "scenario": 21,
+      "constraints": {
+        "weekly_budget_krw": 90000,
+        "diet": "none",
+        "allergies": [],
+        "equipment": [
+          "microwave",
+          "kettle",
+          "fridge"
+        ],
+        "stores": [
+          "GS25"
+        ],
+        "meals_per_day": 3
+      },
+      "dormmeal": {
+        "valid": true,
+        "parsed": true,
+        "violations": {},
+        "cost": 65760,
+        "hard_ok": true,
+        "seconds": 20.3,
+        "status": "feasible"
+      },
+      "llm_only": {
+        "valid": false,
+        "parsed": true,
+        "violations": {
+          "budget": 1,
+          "nutrition": 10
+        },
+        "cost": 130100,
+        "hard_ok": false,
+        "seconds": 3.0,
+        "attempts": 1
+      },
+      "llm_retrieval": {
+        "valid": false,
+        "parsed": true,
+        "violations": {
+          "budget": 1,
+          "nutrition": 11
+        },
+        "cost": 122100,
+        "hard_ok": false,
+        "seconds": 2.8,
+        "attempts": 1
+      },
+      "llm_retrieval_verifier": {
+        "valid": false,
+        "parsed": true,
+        "violations": {
+          "budget": 1,
+          "nutrition": 11
+        },
+        "cost": 153200,
+        "hard_ok": false,
+        "seconds": 9.4,
+        "attempts": 3
+      }
+    },
+    {
+      "scenario": 22,
+      "constraints": {
+        "weekly_budget_krw": 45000,
+        "diet": "none",
+        "allergies": [],
+        "equipment": [
+          "microwave",
+          "kettle",
+          "fridge"
+        ],
+        "stores": [
+          "CU",
+          "Emart24"
+        ],
+        "meals_per_day": 3
+      },
+      "dormmeal": {
+        "valid": false,
+        "parsed": true,
+        "violations": {
+          "nutrition": 9
+        },
+        "cost": 44600,
+        "hard_ok": true,
+        "seconds": 20.3,
+        "status": "feasible"
+      },
+      "llm_only": {
+        "valid": false,
+        "parsed": true,
+        "violations": {
+          "budget": 1,
+          "nutrition": 11
+        },
+        "cost": 116900,
+        "hard_ok": false,
+        "seconds": 3.2,
+        "attempts": 1
+      },
+      "llm_retrieval": {
+        "valid": false,
+        "parsed": true,
+        "violations": {
+          "budget": 1,
+          "nutrition": 9
+        },
+        "cost": 131500,
+        "hard_ok": false,
+        "seconds": 3.0,
+        "attempts": 1
+      },
+      "llm_retrieval_verifier": {
+        "valid": false,
+        "parsed": true,
+        "violations": {
+          "budget": 1,
+          "nutrition": 11
+        },
+        "cost": 151900,
+        "hard_ok": false,
+        "seconds": 9.0,
+        "attempts": 3
+      }
+    },
+    {
+      "scenario": 23,
+      "constraints": {
+        "weekly_budget_krw": 35000,
+        "diet": "none",
+        "allergies": [
+          "milk"
         ],
         "equipment": [
-          "microwave"
+          "kettle"
+        ],
+        "stores": [
+          "CU",
+          "GS25",
+          "Emart24"
+        ],
+        "meals_per_day": 2
+      },
+      "dormmeal": {
+        "valid": false,
+        "parsed": true,
+        "violations": {
+          "nutrition": 16
+        },
+        "cost": 34700,
+        "hard_ok": true,
+        "seconds": 20.2,
+        "status": "feasible"
+      },
+      "llm_only": {
+        "valid": false,
+        "parsed": true,
+        "violations": {
+          "variety": 3,
+          "nutrition": 19
+        },
+        "cost": 29000,
+        "hard_ok": false,
+        "seconds": 2.4,
+        "attempts": 1
+      },
+      "llm_retrieval": {
+        "valid": false,
+        "parsed": true,
+        "violations": {
+          "unknown_product": 3
+        },
+        "cost": null,
+        "hard_ok": false,
+        "seconds": 2.8,
+        "attempts": 1
+      },
+      "llm_retrieval_verifier": {
+        "valid": false,
+        "parsed": true,
+        "violations": {
+          "variety": 1,
+          "nutrition": 14
+        },
+        "cost": 25500,
+        "hard_ok": false,
+        "seconds": 10.1,
+        "attempts": 3
+      }
+    },
+    {
+      "scenario": 24,
+      "constraints": {
+        "weekly_budget_krw": 75000,
+        "diet": "none",
+        "allergies": [
+          "soy",
+          "wheat"
+        ],
+        "equipment": [],
+        "stores": [
+          "CU",
+          "Emart24"
+        ],
+        "meals_per_day": 2
+      },
+      "dormmeal": {
+        "valid": false,
+        "parsed": false,
+        "violations": {
+          "no_plan": 1
+        },
+        "cost": null,
+        "hard_ok": false,
+        "seconds": 0.0,
+        "status": "infeasible"
+      },
+      "llm_only": {
+        "valid": false,
+        "parsed": true,
+        "violations": {
+          "equipment": 1,
+          "variety": 2,
+          "budget": 1,
+          "nutrition": 14
+        },
+        "cost": 109200,
+        "hard_ok": false,
+        "seconds": 2.6,
+        "attempts": 1
+      },
+      "llm_retrieval": {
+        "valid": false,
+        "parsed": true,
+        "violations": {
+          "variety": 2,
+          "budget": 1,
+          "nutrition": 4
+        },
+        "cost": 145100,
+        "hard_ok": false,
+        "seconds": 5.0,
+        "attempts": 1
+      },
+      "llm_retrieval_verifier": {
+        "valid": false,
+        "parsed": true,
+        "violations": {
+          "variety": 3,
+          "budget": 1,
+          "nutrition": 5
+        },
+        "cost": 188900,
+        "hard_ok": false,
+        "seconds": 9.3,
+        "attempts": 3
+      }
+    },
+    {
+      "scenario": 25,
+      "constraints": {
+        "weekly_budget_krw": 75000,
+        "diet": "none",
+        "allergies": [
+          "milk",
+          "nuts"
+        ],
+        "equipment": [
+          "kettle"
+        ],
+        "stores": [
+          "CU",
+          "Emart24"
+        ],
+        "meals_per_day": 2
+      },
+      "dormmeal": {
+        "valid": false,
+        "parsed": true,
+        "violations": {
+          "nutrition": 1
+        },
+        "cost": 60300,
+        "hard_ok": true,
+        "seconds": 20.2,
+        "status": "feasible"
+      },
+      "llm_only": {
+        "valid": false,
+        "parsed": true,
+        "violations": {
+          "equipment": 1,
+          "nutrition": 18
+        },
+        "cost": 26780,
+        "hard_ok": false,
+        "seconds": 2.8,
+        "attempts": 1
+      },
+      "llm_retrieval": {
+        "valid": false,
+        "parsed": true,
+        "violations": {
+          "allergen": 1,
+          "equipment": 1,
+          "variety": 2,
+          "budget": 1,
+          "nutrition": 8
+        },
+        "cost": 78960,
+        "hard_ok": false,
+        "seconds": 2.9,
+        "attempts": 1
+      },
+      "llm_retrieval_verifier": {
+        "valid": false,
+        "parsed": true,
+        "violations": {
+          "unknown_product": 1
+        },
+        "cost": null,
+        "hard_ok": false,
+        "seconds": 11.2,
+        "attempts": 3
+      }
+    },
+    {
+      "scenario": 26,
+      "constraints": {
+        "weekly_budget_krw": 90000,
+        "diet": "none",
+        "allergies": [
+          "nuts",
+          "chicken"
+        ],
+        "equipment": [
+          "kettle"
+        ],
+        "stores": [
+          "CU",
+          "GS25",
+          "Emart24"
+        ],
+        "meals_per_day": 3
+      },
+      "dormmeal": {
+        "valid": true,
+        "parsed": true,
+        "violations": {},
+        "cost": 78700,
+        "hard_ok": true,
+        "seconds": 20.3,
+        "status": "feasible"
+      },
+      "llm_only": {
+        "valid": false,
+        "parsed": true,
+        "violations": {
+          "equipment": 16,
+          "budget": 1,
+          "nutrition": 8
+        },
+        "cost": 98300,
+        "hard_ok": false,
+        "seconds": 4.0,
+        "attempts": 1
+      },
+      "llm_retrieval": {
+        "valid": false,
+        "parsed": true,
+        "violations": {
+          "budget": 1,
+          "nutrition": 11
+        },
+        "cost": 111500,
+        "hard_ok": false,
+        "seconds": 3.6,
+        "attempts": 1
+      },
+      "llm_retrieval_verifier": {
+        "valid": false,
+        "parsed": true,
+        "violations": {
+          "variety": 1,
+          "budget": 1,
+          "nutrition": 12
+        },
+        "cost": 117780,
+        "hard_ok": false,
+        "seconds": 14.0,
+        "attempts": 3
+      }
+    },
+    {
+      "scenario": 27,
+      "constraints": {
+        "weekly_budget_krw": 45000,
+        "diet": "none",
+        "allergies": [],
+        "equipment": [
+          "kettle"
         ],
         "stores": [
           "CU",
@@ -340,157 +1798,56 @@
         "violations": {
           "nutrition": 5
         },
-        "cost": 44900,
+        "cost": 44800,
         "hard_ok": true,
-        "seconds": 15.1,
+        "seconds": 20.2,
         "status": "feasible"
       },
       "llm_only": {
         "valid": false,
         "parsed": true,
         "violations": {
-          "equipment": 5,
-          "allergen": 2,
+          "equipment": 4,
           "store": 1,
+          "budget": 1,
+          "nutrition": 13
+        },
+        "cost": 63100,
+        "hard_ok": false,
+        "seconds": 2.6,
+        "attempts": 1
+      },
+      "llm_retrieval": {
+        "valid": false,
+        "parsed": true,
+        "violations": {
+          "unknown_product": 1
+        },
+        "cost": null,
+        "hard_ok": false,
+        "seconds": 3.1,
+        "attempts": 1
+      },
+      "llm_retrieval_verifier": {
+        "valid": false,
+        "parsed": true,
+        "violations": {
           "variety": 1,
           "budget": 1,
           "nutrition": 14
         },
-        "cost": 57600,
+        "cost": 92560,
         "hard_ok": false,
-        "seconds": 2.3
+        "seconds": 11.8,
+        "attempts": 3
       }
     },
     {
-      "scenario": 9,
+      "scenario": 28,
       "constraints": {
-        "weekly_budget_krw": 75000,
-        "diet": "none",
-        "allergies": [
-          "wheat"
-        ],
-        "equipment": [
-          "microwave",
-          "fridge"
-        ],
-        "stores": [
-          "GS25"
-        ],
-        "meals_per_day": 3
-      },
-      "dormmeal": {
-        "valid": false,
-        "parsed": false,
-        "violations": {
-          "no_plan": 1
-        },
-        "cost": null,
-        "hard_ok": false,
-        "seconds": 30.2,
-        "status": "timeout"
-      },
-      "llm_only": {
-        "valid": false,
-        "parsed": true,
-        "violations": {
-          "allergen": 3,
-          "budget": 1,
-          "nutrition": 14
-        },
-        "cost": 135000,
-        "hard_ok": false,
-        "seconds": 2.8
-      }
-    },
-    {
-      "scenario": 10,
-      "constraints": {
-        "weekly_budget_krw": 55000,
+        "weekly_budget_krw": 35000,
         "diet": "none",
         "allergies": [],
-        "equipment": [
-          "kettle"
-        ],
-        "stores": [
-          "CU",
-          "GS25",
-          "Emart24"
-        ],
-        "meals_per_day": 3
-      },
-      "dormmeal": {
-        "valid": false,
-        "parsed": true,
-        "violations": {
-          "nutrition": 18
-        },
-        "cost": 53450,
-        "hard_ok": true,
-        "seconds": 15.3,
-        "status": "feasible"
-      },
-      "llm_only": {
-        "valid": false,
-        "parsed": true,
-        "violations": {
-          "equipment": 2,
-          "store": 2,
-          "variety": 2,
-          "nutrition": 20
-        },
-        "cost": 53680,
-        "hard_ok": false,
-        "seconds": 2.9
-      }
-    },
-    {
-      "scenario": 11,
-      "constraints": {
-        "weekly_budget_krw": 55000,
-        "diet": "none",
-        "allergies": [
-          "nuts"
-        ],
-        "equipment": [
-          "microwave",
-          "fridge"
-        ],
-        "stores": [
-          "GS25"
-        ],
-        "meals_per_day": 3
-      },
-      "dormmeal": {
-        "valid": false,
-        "parsed": true,
-        "violations": {
-          "nutrition": 11
-        },
-        "cost": 55000,
-        "hard_ok": true,
-        "seconds": 15.2,
-        "status": "feasible"
-      },
-      "llm_only": {
-        "valid": false,
-        "parsed": true,
-        "violations": {
-          "budget": 1,
-          "nutrition": 11
-        },
-        "cost": 136400,
-        "hard_ok": false,
-        "seconds": 2.6
-      }
-    },
-    {
-      "scenario": 12,
-      "constraints": {
-        "weekly_budget_krw": 45000,
-        "diet": "none",
-        "allergies": [
-          "beef"
-        ],
         "equipment": [],
         "stores": [
           "CU",
@@ -505,23 +1862,181 @@
         "violations": {
           "nutrition": 11
         },
-        "cost": 45000,
+        "cost": 35000,
         "hard_ok": true,
-        "seconds": 15.4,
+        "seconds": 20.1,
         "status": "feasible"
       },
       "llm_only": {
         "valid": false,
         "parsed": true,
         "violations": {
-          "equipment": 14,
-          "variety": 1,
+          "equipment": 6,
+          "variety": 2,
+          "budget": 1,
+          "nutrition": 7
+        },
+        "cost": 83200,
+        "hard_ok": false,
+        "seconds": 3.0,
+        "attempts": 1
+      },
+      "llm_retrieval": {
+        "valid": false,
+        "parsed": true,
+        "violations": {
           "budget": 1,
           "nutrition": 11
         },
-        "cost": 118300,
+        "cost": 105000,
         "hard_ok": false,
-        "seconds": 2.5
+        "seconds": 2.4,
+        "attempts": 1
+      },
+      "llm_retrieval_verifier": {
+        "valid": false,
+        "parsed": true,
+        "violations": {
+          "budget": 1,
+          "nutrition": 13
+        },
+        "cost": 87800,
+        "hard_ok": false,
+        "seconds": 6.4,
+        "attempts": 3
+      }
+    },
+    {
+      "scenario": 29,
+      "constraints": {
+        "weekly_budget_krw": 55000,
+        "diet": "none",
+        "allergies": [],
+        "equipment": [
+          "microwave",
+          "kettle",
+          "fridge"
+        ],
+        "stores": [
+          "CU",
+          "Emart24"
+        ],
+        "meals_per_day": 2
+      },
+      "dormmeal": {
+        "valid": true,
+        "parsed": true,
+        "violations": {},
+        "cost": 42000,
+        "hard_ok": true,
+        "seconds": 20.3,
+        "status": "feasible"
+      },
+      "llm_only": {
+        "valid": false,
+        "parsed": true,
+        "violations": {
+          "budget": 1,
+          "nutrition": 9
+        },
+        "cost": 80400,
+        "hard_ok": false,
+        "seconds": 3.1,
+        "attempts": 1
+      },
+      "llm_retrieval": {
+        "valid": false,
+        "parsed": true,
+        "violations": {
+          "variety": 1,
+          "budget": 1,
+          "nutrition": 13
+        },
+        "cost": 118800,
+        "hard_ok": false,
+        "seconds": 2.9,
+        "attempts": 1
+      },
+      "llm_retrieval_verifier": {
+        "valid": false,
+        "parsed": true,
+        "violations": {
+          "budget": 1,
+          "nutrition": 10
+        },
+        "cost": 101300,
+        "hard_ok": false,
+        "seconds": 8.6,
+        "attempts": 3
+      }
+    },
+    {
+      "scenario": 30,
+      "constraints": {
+        "weekly_budget_krw": 45000,
+        "diet": "vegetarian",
+        "allergies": [
+          "milk",
+          "chicken"
+        ],
+        "equipment": [
+          "microwave"
+        ],
+        "stores": [
+          "CU",
+          "GS25",
+          "Emart24"
+        ],
+        "meals_per_day": 3
+      },
+      "dormmeal": {
+        "valid": false,
+        "parsed": true,
+        "violations": {
+          "nutrition": 14
+        },
+        "cost": 45000,
+        "hard_ok": true,
+        "seconds": 20.1,
+        "status": "feasible"
+      },
+      "llm_only": {
+        "valid": false,
+        "parsed": true,
+        "violations": {
+          "equipment": 6,
+          "variety": 9,
+          "budget": 1,
+          "nutrition": 9
+        },
+        "cost": 86900,
+        "hard_ok": false,
+        "seconds": 3.4,
+        "attempts": 1
+      },
+      "llm_retrieval": {
+        "valid": false,
+        "parsed": true,
+        "violations": {
+          "unknown_product": 1
+        },
+        "cost": null,
+        "hard_ok": false,
+        "seconds": 3.1,
+        "attempts": 1
+      },
+      "llm_retrieval_verifier": {
+        "valid": false,
+        "parsed": true,
+        "violations": {
+          "variety": 8,
+          "budget": 1,
+          "nutrition": 10
+        },
+        "cost": 150000,
+        "hard_ok": false,
+        "seconds": 14.3,
+        "attempts": 3
       }
     }
   ]

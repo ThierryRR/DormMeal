@@ -1,11 +1,16 @@
-"""Benchmark: DormMeal (optimizer + Verifier) vs an LLM-only planner, on the same scenarios.
+"""Benchmark: four planners on the same seeded scenarios, all scored by the same Verifier.
 
-Both planners are scored by the same Verifier, so the comparison is about valid plans, not style.
+1. LLM-only: the LLM gets the whole catalog as text and the rules, and returns a JSON plan.
+2. LLM + retrieval: the LLM gets only the products that `search_catalog` says are safe for the user
+   (allergens, diet, equipment, stores already filtered).
+3. LLM + retrieval + Verifier loop (ablation: DormMeal without the solver): as 2, then the Verifier's
+   violations are sent back and the LLM may correct its plan up to 2 times (3 attempts in total).
+4. DormMeal: catalog search + CP-SAT optimizer + Verifier.
 
 Usage:
-  python benchmark/run_benchmark.py                 # DormMeal + LLM-only (needs GEMINI_API_KEY)
+  python benchmark/run_benchmark.py                 # all planners (needs GEMINI_API_KEY)
   python benchmark/run_benchmark.py --skip-llm      # DormMeal only
-  python benchmark/run_benchmark.py --n 12 --time-limit 10
+  python benchmark/run_benchmark.py --n 30 --time-limit 20
 
 Writes benchmark/results.json and benchmark/RESULTS.md.
 """
@@ -23,7 +28,7 @@ sys.path.insert(0, str(ROOT))
 from dormmeal import llm  # noqa: E402
 from dormmeal.models import Constraints, MealPlan, active_slots  # noqa: E402
 from dormmeal.optimizer import optimize  # noqa: E402
-from dormmeal.tools import load_catalog_csv  # noqa: E402
+from dormmeal.tools import load_catalog_csv, search_for_constraints  # noqa: E402
 from dormmeal.verifier import verify  # noqa: E402
 
 CATALOG = load_catalog_csv(ROOT / "data" / "catalog.csv")
@@ -37,7 +42,7 @@ def scenarios(n: int, seed: int = 42) -> list[Constraints]:
     out = []
     for _ in range(n):
         out.append(Constraints(
-            weekly_budget_krw=rng.choice([45000, 55000, 65000, 75000, 90000]),
+            weekly_budget_krw=rng.choice([35000, 45000, 55000, 65000, 75000, 90000]),
             meals_per_day=rng.choice([2, 3, 3]),
             equipment=rng.choice(EQUIPMENT_SETS),
             allergies=rng.sample(ALLERGENS, rng.choice([0, 0, 1, 2])),
@@ -47,12 +52,23 @@ def scenarios(n: int, seed: int = 42) -> list[Constraints]:
     return out
 
 
-def catalog_text() -> str:
+def catalog_text(products=None) -> str:
     head = "id|name|store|category|price|promo|kcal|protein|sodium|allergens|diet|requires"
     rows = [f"{p.product_id}|{p.name_en}|{p.store.value}|{p.category}|{p.price_krw}|{p.promo_type.value}|"
             f"{p.kcal:.0f}|{p.protein_g:.0f}|{p.sodium_mg:.0f}|{';'.join(p.allergens)}|"
-            f"{';'.join(d.value for d in p.diet_tags)}|{';'.join(e.value for e in p.requires)}" for p in CATALOG]
+            f"{';'.join(d.value for d in p.diet_tags)}|{';'.join(e.value for e in p.requires)}"
+            for p in (CATALOG if products is None else products)]
     return head + "\n" + "\n".join(rows)
+
+
+def chat_retry(messages):
+    for attempt in range(5):
+        try:
+            return llm.chat(messages, temperature=0)
+        except Exception as e:   # rate limit or overload: wait and try again
+            if attempt == 4 or not any(code in str(e) for code in ("429", "503", "500", "timed out", "Timeout")):
+                raise
+            time.sleep(15 * (attempt + 1))
 
 
 LLM_PROMPT = """You are a meal planner. Build a 7-day plan using ONLY products from this catalog.
@@ -71,20 +87,53 @@ Rules:
 Return ONLY JSON: {{"meals": [{{"day": 1, "slot": "lunch", "items": [{{"product_id": "CU001", "quantity": 1}}]}}, ...]}}"""
 
 
-def llm_plan(c: Constraints) -> MealPlan | None:
+REPAIR_PROMPT = """The Verifier checked your plan and found these problems:
+{problems}
+Return a corrected plan for the same request, using only products from the catalog above.
+Return ONLY JSON in the same format."""
+
+
+def _parse_plan(text):
+    data = llm.extract_json(text or "")
+    try:
+        return MealPlan.model_validate(data) if data else None
+    except Exception:
+        return None
+
+
+def llm_plan(c: Constraints, retrieval: bool = False, repair_rounds: int = 0):
+    """Returns (plan, attempts). `retrieval`: only the safe products; `repair_rounds`: Verifier feedback."""
     t = c.targets
-    prompt = LLM_PROMPT.format(catalog=catalog_text(), budget=c.weekly_budget_krw, meals=c.meals_per_day,
+    products = search_for_constraints(CATALOG, c) if retrieval else None
+    prompt = LLM_PROMPT.format(catalog=catalog_text(products), budget=c.weekly_budget_krw, meals=c.meals_per_day,
                                slots=", ".join(s.value for s in active_slots(c.meals_per_day)),
                                allergies=", ".join(c.allergies) or "none",
                                equipment=", ".join(e.value for e in c.equipment) or "none",
                                diet=c.diet.value, stores=", ".join(s.value for s in c.stores),
                                repeats=c.max_repeats_per_product, kmin=t.kcal_per_day[0], kmax=t.kcal_per_day[1],
                                prot=t.protein_g_per_day_min, sod=t.sodium_mg_per_day_max)
+    messages = [{"role": "user", "content": prompt}]
+    plan, attempts = None, 0
     try:
-        data = llm.extract_json(llm.chat([{"role": "user", "content": prompt}], temperature=0))
-        return MealPlan.model_validate(data) if data else None
+        for attempt in range(repair_rounds + 1):
+            attempts = attempt + 1
+            answer = chat_retry(messages)
+            new = _parse_plan(answer)
+            plan = new or plan
+            if attempt == repair_rounds:
+                break
+            if new is None:
+                problems = "- your answer was not a valid JSON plan"
+            else:
+                res = verify(new, CATALOG, c)
+                if res.valid:
+                    break
+                problems = "\n".join(f"- {v.rule}: {v.detail}" for v in res.violations[:25])
+            messages += [{"role": "assistant", "content": answer or ""},
+                         {"role": "user", "content": REPAIR_PROMPT.format(problems=problems)}]
     except Exception:
-        return None
+        pass
+    return plan, attempts
 
 
 def score(plan, c):
@@ -112,10 +161,14 @@ def summarize(rows, key):
             "violations_total": dict(viol)}
 
 
+PLANNERS = [("llm_only", "LLM-only"), ("llm_retrieval", "LLM + retrieval"),
+            ("llm_retrieval_verifier", "LLM + retrieval + Verifier loop (no solver)"), ("dormmeal", "DormMeal")]
+
+
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--n", type=int, default=12)
-    ap.add_argument("--time-limit", type=float, default=10)
+    ap.add_argument("--n", type=int, default=30)
+    ap.add_argument("--time-limit", type=float, default=20)
     ap.add_argument("--skip-llm", action="store_true")
     a = ap.parse_args()
     use_llm = not a.skip_llm and llm.available()
@@ -127,26 +180,31 @@ def main():
         r = optimize(CATALOG, c, time_limit_s=a.time_limit)
         row["dormmeal"] = {**score(r.plan, c), "seconds": round(time.time() - t0, 1), "status": r.status}
         if use_llm:
-            t0 = time.time()
-            row["llm_only"] = {**score(llm_plan(c), c), "seconds": round(time.time() - t0, 1)}
+            for key, retrieval, rounds in (("llm_only", False, 0), ("llm_retrieval", True, 0),
+                                           ("llm_retrieval_verifier", True, 2)):
+                t0 = time.time()
+                plan, attempts = llm_plan(c, retrieval, rounds)
+                row[key] = {**score(plan, c), "seconds": round(time.time() - t0, 1), "attempts": attempts}
         rows.append(row)
         print(f"#{i+1:02d} budget={c.weekly_budget_krw} meals={c.meals_per_day} eq={[e.value for e in c.equipment]} "
-              f"allerg={c.allergies} diet={c.diet.value} | DormMeal valid={row['dormmeal']['valid']} "
-              f"hard_ok={row['dormmeal']['hard_ok']} {row['dormmeal']['violations']}"
-              + (f" | LLM valid={row['llm_only']['valid']} hard_ok={row['llm_only']['hard_ok']}" if use_llm else ""))
-    summary = {"dormmeal": summarize(rows, "dormmeal"), "llm_only": summarize(rows, "llm_only"),
-               "llm_model": llm.MODEL if use_llm else None, "time_limit_s": a.time_limit,
-               "catalog": "catalog.csv"}
+              f"allerg={c.allergies} diet={c.diet.value} | " +
+              " | ".join(f"{key}: valid={row[key]['valid']} hard_ok={row[key]['hard_ok']}"
+                         for key, _ in PLANNERS if key in row), flush=True)
+    summary = {key: summarize(rows, key) for key, _ in PLANNERS}
+    summary.update({"llm_model": llm.MODEL if use_llm else None, "time_limit_s": a.time_limit,
+                    "catalog": "catalog.csv", "n": a.n})
     out = Path(__file__).resolve().parent
     (out / "results.json").write_text(json.dumps({"summary": summary, "rows": rows}, indent=2))
     md = ["# Benchmark results", "",
-          f"{a.n} seeded scenarios (seed 42), optimizer time limit {a.time_limit} s, catalog.csv.",
-          "Both planners are scored by the same Verifier. *Valid* = no violation at all; "
-          "*hard constraints OK* = no allergen, equipment, diet, store, budget, variety, structure or unknown-product "
-          "violation (nutrition gaps allowed).", "",
-          "| Planner | Valid | Hard constraints OK | Plan parsed | Avg time (s) | Violations (count) |",
+          f"{a.n} seeded scenarios (seed 42), optimizer time limit {a.time_limit} s, catalog.csv, "
+          f"LLM {summary['llm_model']}.",
+          "All planners are scored by the same Verifier. *Valid* = no violation at all; "
+          "*hard constraints OK* = a plan with no allergen, equipment, diet, store, budget, variety, structure or "
+          "unknown-product violation (nutrition gaps allowed).", "",
+          "| Planner | Valid | Hard constraints OK | Plan returned | Avg time (s) | Violations (count) |",
           "|---|---|---|---|---|---|"]
-    for name, s in (("DormMeal", summary["dormmeal"]), ("LLM-only", summary["llm_only"])):
+    for key, name in PLANNERS:
+        s = summary[key]
         if s:
             md.append(f"| {name} | {s['valid_pct']}% | {s['hard_constraints_ok_pct']}% | {s['parsed_pct']}% | "
                       f"{s['avg_seconds']} | {s['violations_total']} |")
