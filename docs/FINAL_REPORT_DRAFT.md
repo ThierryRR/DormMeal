@@ -2,7 +2,7 @@
 
 *Author: Rosano Thierry. Repository state of 2026-11-21.*
 
-> **Older draft.** The submitted report is `docs/DormMeal_Final_Report.pdf` (and `.docx`), which has the
+> **Older draft.** The submitted report is `docs/DormMeal_Final_Report.pdf`, which has the
 > 30-scenario benchmark with four planners, the Relaxer and the optimizer fix of 2026-11-30.
 *Live app: https://dormmeal.streamlit.app. Code: https://github.com/ThierryRR/DormMeal*
 
